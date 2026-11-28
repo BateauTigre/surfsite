@@ -44,7 +44,7 @@ Quota gratuit Open-Meteo (par adresse IP) : 600 appels/minute, 5 000/heure, 10 0
 - les spots distants de moins de 4 km partagent le même point de prévision (ils tombent de toute façon
   dans la même maille des modèles) ; chaque spot garde ses propres réglages pour le calcul de sa note ;
 - le modèle MFWAM est demandé sur 10 jours, son horizon réel, et le relais GFS-Wave seulement du 8e au
-  15e jour (sur les 15 jours si MFWAM ne répond pas) ;
+  15e jour (sur les 15 jours si Open-Meteo refuse la demande MFWAM) ;
 - les points sont envoyés par lots de 25 et les réponses gardées 45 minutes dans le cache du navigateur.
 
 Un chargement complet fait ainsi 21 requêtes, soit environ 370 appels pondérés pour les 222 spots
