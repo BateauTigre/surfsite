@@ -1,0 +1,2991 @@
+{
+  "console": [
+    "error: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+    "error: Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+  ],
+  "probe_console": [
+    "Expected value to be of type number, but found null instead.",
+    "Expected value to be of type number, but found null instead.",
+    "Expected value to be of type number, but found null instead."
+  ],
+  "network": [],
+  "failed": [
+    "https://api.open-meteo.com/v1/forecast?latitude=43.6745%2C43.6360%2C43.6014%2C43.5475%2C43.5056%2C43.4730%2C43.4375%2C43.4055%2C43.3765%2C42 (HTTP 429)",
+    "https://api.open-meteo.com/v1/forecast?latitude=43.4105%2C43.5410%2C43.5890%2C43.6472%2C43.6925%2C41.6465%2C41.8370%2C41.9117%2C41.9580%2C42 (HTTP 429)"
+  ],
+  "checks": {
+    "Top 10": {
+      "ok": true,
+      "detail": "10 spots, affiché en 3.7 s"
+    },
+    "Statut": {
+      "ok": true,
+      "detail": "Mis à jour à 16:36"
+    },
+    "15 jours": {
+      "ok": true,
+      "detail": "15 jours"
+    },
+    "Carte": {
+      "ok": true,
+      "detail": "MapLibre chargé"
+    },
+    "Pastilles": {
+      "ok": true,
+      "detail": "222 pastilles pour 222 spots"
+    },
+    "Fond de carte": {
+      "ok": true,
+      "detail": "13 réponses OpenFreeMap, 0 en erreur"
+    },
+    "Lien vers les mentions légales": {
+      "ok": true,
+      "detail": "dans le pied de page"
+    },
+    "Fenêtre de la carte": {
+      "ok": true,
+      "detail": "La Torche · Plomeur · Finistère · 1,2/5 · Vagues · 1,9–2,5 m · · 10 s · Side-shore · 30 km/h · S · Voir la fiche du spot"
+    },
+    "Zoom la-nord": {
+      "ok": true,
+      "detail": "niveau near"
+    },
+    "Zoom la-torche": {
+      "ok": true,
+      "detail": "niveau near"
+    },
+    "Zoom cote-des-basques": {
+      "ok": true,
+      "detail": "niveau near"
+    },
+    "Zoom etretat": {
+      "ok": true,
+      "detail": "niveau near"
+    },
+    "Fiche spot": {
+      "ok": true,
+      "detail": "17 colonnes, courbe de marée oui"
+    },
+    "Recherche": {
+      "ok": true,
+      "detail": "5 résultats pour « hossegor »"
+    },
+    "Position des spots": {
+      "ok": true,
+      "detail": "222/222 spots contrôlés en 142 s, 0 à revoir"
+    },
+    "Mentions légales": {
+      "ok": true,
+      "detail": "Mentions légales et confidentialité"
+    },
+    "Aucun cookie": {
+      "ok": true,
+      "detail": "aucun cookie déposé"
+    },
+    "Mobile sans défilement horizontal": {
+      "ok": true,
+      "detail": "0 px de trop"
+    },
+    "Services extérieurs": {
+      "ok": true,
+      "detail": "api.open-meteo.com, marine-api.open-meteo.com, tiles.openfreemap.org"
+    }
+  },
+  "problems": [
+    "2 erreur(s) dans la console"
+  ],
+  "positions": [
+    {
+      "id": "bray-dunes",
+      "name": "Bray-Dunes",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 150,
+        "lat": 51.08192,
+        "lon": 2.52164
+      }
+    },
+    {
+      "id": "malo-les-bains",
+      "name": "Malo-les-Bains",
+      "large": false,
+      "here": "mer",
+      "dist": 59,
+      "shore": {
+        "d": 59,
+        "deg": 168,
+        "lat": 51.05198,
+        "lon": 2.40187
+      }
+    },
+    {
+      "id": "calais",
+      "name": "Calais",
+      "large": false,
+      "here": "mer",
+      "dist": 125,
+      "shore": {
+        "d": 125,
+        "deg": 168,
+        "lat": 50.9615,
+        "lon": 1.82287
+      }
+    },
+    {
+      "id": "wissant",
+      "name": "Wissant",
+      "large": false,
+      "here": "mer",
+      "dist": 224,
+      "shore": {
+        "d": 224,
+        "deg": 138,
+        "lat": 50.888,
+        "lon": 1.66063
+      }
+    },
+    {
+      "id": "ambleteuse",
+      "name": "Ambleteuse",
+      "large": false,
+      "here": "mer",
+      "dist": 24,
+      "shore": {
+        "d": 24,
+        "deg": 90,
+        "lat": 50.8085,
+        "lon": 1.59884
+      }
+    },
+    {
+      "id": "pointe-aux-oies",
+      "name": "La Pointe aux Oies",
+      "large": false,
+      "here": "mer",
+      "dist": 73,
+      "shore": {
+        "d": 73,
+        "deg": 90,
+        "lat": 50.79,
+        "lon": 1.60703
+      }
+    },
+    {
+      "id": "wimereux",
+      "name": "Wimereux",
+      "large": false,
+      "here": "mer",
+      "dist": 64,
+      "shore": {
+        "d": 64,
+        "deg": 84,
+        "lat": 50.77226,
+        "lon": 1.606
+      }
+    },
+    {
+      "id": "le-portel",
+      "name": "Le Portel",
+      "large": false,
+      "here": "mer",
+      "dist": 189,
+      "shore": {
+        "d": 189,
+        "deg": 108,
+        "lat": 50.70998,
+        "lon": 1.56955
+      }
+    },
+    {
+      "id": "equihen",
+      "name": "Équihen-Plage",
+      "large": false,
+      "here": "terre",
+      "dist": 25,
+      "shore": {
+        "d": 25,
+        "deg": 264,
+        "lat": 50.67898,
+        "lon": 1.56615
+      }
+    },
+    {
+      "id": "hardelot",
+      "name": "Hardelot",
+      "large": false,
+      "here": "mer",
+      "dist": 24,
+      "shore": {
+        "d": 24,
+        "deg": 96,
+        "lat": 50.63698,
+        "lon": 1.57633
+      }
+    },
+    {
+      "id": "sainte-cecile",
+      "name": "Sainte-Cécile",
+      "large": false,
+      "here": "terre",
+      "dist": 38,
+      "shore": {
+        "d": 38,
+        "deg": 276,
+        "lat": 50.57564,
+        "lon": 1.57647
+      }
+    },
+    {
+      "id": "le-touquet",
+      "name": "Le Touquet",
+      "large": false,
+      "here": "mer",
+      "dist": 58,
+      "shore": {
+        "d": 58,
+        "deg": 114,
+        "lat": 50.52439,
+        "lon": 1.57904
+      }
+    },
+    {
+      "id": "stella-plage",
+      "name": "Stella-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 84,
+        "lat": 50.47716,
+        "lon": 1.57516
+      }
+    },
+    {
+      "id": "berck",
+      "name": "Berck-sur-Mer",
+      "large": false,
+      "here": "mer",
+      "dist": 54,
+      "shore": {
+        "d": 54,
+        "deg": 114,
+        "lat": 50.409,
+        "lon": 1.55889
+      }
+    },
+    {
+      "id": "fort-mahon",
+      "name": "Fort-Mahon-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 60,
+      "shore": {
+        "d": 60,
+        "deg": 78,
+        "lat": 50.34341,
+        "lon": 1.55003
+      }
+    },
+    {
+      "id": "ault",
+      "name": "Ault-Onival",
+      "large": false,
+      "here": "terre",
+      "dist": 21,
+      "shore": {
+        "d": 21,
+        "deg": 300,
+        "lat": 50.1048,
+        "lon": 1.44824
+      }
+    },
+    {
+      "id": "le-treport",
+      "name": "Le Tréport",
+      "large": false,
+      "here": "mer",
+      "dist": 24,
+      "shore": {
+        "d": 24,
+        "deg": 156,
+        "lat": 50.0638,
+        "lon": 1.36814
+      }
+    },
+    {
+      "id": "dieppe",
+      "name": "Dieppe",
+      "large": false,
+      "here": "mer",
+      "dist": 78,
+      "shore": {
+        "d": 78,
+        "deg": 150,
+        "lat": 49.9277,
+        "lon": 1.07104
+      }
+    },
+    {
+      "id": "pourville",
+      "name": "Pourville",
+      "large": false,
+      "here": "terre",
+      "dist": 39,
+      "shore": {
+        "d": 39,
+        "deg": 342,
+        "lat": 49.91783,
+        "lon": 1.03133
+      }
+    },
+    {
+      "id": "quiberville",
+      "name": "Quiberville",
+      "large": false,
+      "here": "terre",
+      "dist": 111,
+      "shore": {
+        "d": 111,
+        "deg": 336,
+        "lat": 49.90591,
+        "lon": 0.92637
+      }
+    },
+    {
+      "id": "saint-valery-en-caux",
+      "name": "Saint-Valery-en-Caux",
+      "large": false,
+      "here": "terre",
+      "dist": 123,
+      "shore": {
+        "d": 123,
+        "deg": 348,
+        "lat": 49.87308,
+        "lon": 0.70614
+      }
+    },
+    {
+      "id": "veulettes",
+      "name": "Veulettes-sur-Mer",
+      "large": false,
+      "here": "mer",
+      "dist": 60,
+      "shore": {
+        "d": 60,
+        "deg": 144,
+        "lat": 49.85426,
+        "lon": 0.60359
+      }
+    },
+    {
+      "id": "petites-dalles",
+      "name": "Les Petites Dalles",
+      "large": false,
+      "here": "terre",
+      "dist": 36,
+      "shore": {
+        "d": 36,
+        "deg": 300,
+        "lat": 49.82546,
+        "lon": 0.52376
+      }
+    },
+    {
+      "id": "fecamp",
+      "name": "Fécamp",
+      "large": false,
+      "here": "terre",
+      "dist": 73,
+      "shore": {
+        "d": 73,
+        "deg": 306,
+        "lat": 49.76128,
+        "lon": 0.36208
+      }
+    },
+    {
+      "id": "yport",
+      "name": "Yport",
+      "large": false,
+      "here": "terre",
+      "dist": 63,
+      "shore": {
+        "d": 63,
+        "deg": 0,
+        "lat": 49.74006,
+        "lon": 0.3093
+      }
+    },
+    {
+      "id": "etretat",
+      "name": "Étretat",
+      "large": false,
+      "here": "terre",
+      "dist": 74,
+      "shore": {
+        "d": 74,
+        "deg": 312,
+        "lat": 49.70894,
+        "lon": 0.20224
+      }
+    },
+    {
+      "id": "sainte-adresse",
+      "name": "Sainte-Adresse",
+      "large": false,
+      "here": "mer",
+      "dist": 60,
+      "shore": {
+        "d": 60,
+        "deg": 18,
+        "lat": 49.50311,
+        "lon": 0.08056
+      }
+    },
+    {
+      "id": "le-havre",
+      "name": "Plage du Havre",
+      "large": false,
+      "here": "terre",
+      "dist": 169,
+      "shore": {
+        "d": 169,
+        "deg": 252,
+        "lat": 49.49473,
+        "lon": 0.09128
+      }
+    },
+    {
+      "id": "trouville",
+      "name": "Trouville-sur-Mer",
+      "large": false,
+      "here": "terre",
+      "dist": 239,
+      "shore": {
+        "d": 239,
+        "deg": 318,
+        "lat": 49.3691,
+        "lon": 0.07679
+      }
+    },
+    {
+      "id": "houlgate",
+      "name": "Houlgate",
+      "large": false,
+      "here": "mer",
+      "dist": 144,
+      "shore": {
+        "d": 144,
+        "deg": 162,
+        "lat": 49.30527,
+        "lon": -0.07589
+      }
+    },
+    {
+      "id": "ouistreham",
+      "name": "Riva-Bella",
+      "large": false,
+      "here": "mer",
+      "dist": 11,
+      "shore": {
+        "d": 11,
+        "deg": 156,
+        "lat": 49.29191,
+        "lon": -0.26194
+      }
+    },
+    {
+      "id": "luc-sur-mer",
+      "name": "Luc-sur-Mer",
+      "large": false,
+      "here": "mer",
+      "dist": 19,
+      "shore": {
+        "d": 19,
+        "deg": 228,
+        "lat": 49.32039,
+        "lon": -0.35419
+      }
+    },
+    {
+      "id": "collignon",
+      "name": "Collignon",
+      "large": false,
+      "here": "terre",
+      "dist": 20,
+      "shore": {
+        "d": 20,
+        "deg": 6,
+        "lat": 49.65538,
+        "lon": -1.56127
+      }
+    },
+    {
+      "id": "vauville",
+      "name": "Vauville",
+      "large": false,
+      "here": "terre",
+      "dist": 55,
+      "shore": {
+        "d": 55,
+        "deg": 252,
+        "lat": 49.63685,
+        "lon": -1.85273
+      }
+    },
+    {
+      "id": "siouville",
+      "name": "Siouville-Hague",
+      "large": false,
+      "here": "mer",
+      "dist": 100,
+      "shore": {
+        "d": 100,
+        "deg": 114,
+        "lat": 49.56483,
+        "lon": -1.84623
+      }
+    },
+    {
+      "id": "sciotot",
+      "name": "Sciotot",
+      "large": false,
+      "here": "mer",
+      "dist": 63,
+      "shore": {
+        "d": 63,
+        "deg": 78,
+        "lat": 49.50252,
+        "lon": -1.84745
+      }
+    },
+    {
+      "id": "le-rozel",
+      "name": "Le Rozel",
+      "large": false,
+      "here": "mer",
+      "dist": 29,
+      "shore": {
+        "d": 29,
+        "deg": 84,
+        "lat": 49.47903,
+        "lon": -1.8446
+      }
+    },
+    {
+      "id": "surtainville",
+      "name": "Surtainville",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 60,
+        "lat": 49.46168,
+        "lon": -1.83077
+      }
+    },
+    {
+      "id": "hatainville",
+      "name": "Hatainville",
+      "large": false,
+      "here": "mer",
+      "dist": 63,
+      "shore": {
+        "d": 63,
+        "deg": 102,
+        "lat": 49.40648,
+        "lon": -1.82276
+      }
+    },
+    {
+      "id": "barneville-plage",
+      "name": "Barneville-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 60,
+      "shore": {
+        "d": 60,
+        "deg": 36,
+        "lat": 49.36944,
+        "lon": -1.77441
+      }
+    },
+    {
+      "id": "pirou",
+      "name": "Pirou-Plage",
+      "large": false,
+      "here": "terre",
+      "dist": 139,
+      "shore": {
+        "d": 139,
+        "deg": 270,
+        "lat": 49.179,
+        "lon": -1.60191
+      }
+    },
+    {
+      "id": "coutainville",
+      "name": "Agon-Coutainville",
+      "large": false,
+      "here": "terre",
+      "dist": 141,
+      "shore": {
+        "d": 141,
+        "deg": 258,
+        "lat": 49.03694,
+        "lon": -1.5998
+      }
+    },
+    {
+      "id": "carolles",
+      "name": "Carolles",
+      "large": false,
+      "here": "terre",
+      "dist": 15,
+      "shore": {
+        "d": 15,
+        "deg": 258,
+        "lat": 48.75047,
+        "lon": -1.573
+      }
+    },
+    {
+      "id": "saint-malo",
+      "name": "Le Sillon",
+      "large": false,
+      "here": "terre",
+      "dist": 181,
+      "shore": {
+        "d": 181,
+        "deg": 324,
+        "lat": 48.65932,
+        "lon": -2.00245
+      }
+    },
+    {
+      "id": "saint-lunaire",
+      "name": "Longchamp",
+      "large": false,
+      "here": "terre",
+      "dist": 43,
+      "shore": {
+        "d": 43,
+        "deg": 336,
+        "lat": 48.63705,
+        "lon": -2.11994
+      }
+    },
+    {
+      "id": "pleherel",
+      "name": "Pléhérel-Plage",
+      "large": false,
+      "here": "terre",
+      "dist": 88,
+      "shore": {
+        "d": 88,
+        "deg": 330,
+        "lat": 48.65578,
+        "lon": -2.361
+      }
+    },
+    {
+      "id": "val-andre",
+      "name": "Le Val-André",
+      "large": false,
+      "here": "mer",
+      "dist": 156,
+      "shore": {
+        "d": 156,
+        "deg": 126,
+        "lat": 48.58917,
+        "lon": -2.55628
+      }
+    },
+    {
+      "id": "trestel",
+      "name": "Trestel",
+      "large": false,
+      "here": "mer",
+      "dist": 224,
+      "shore": {
+        "d": 224,
+        "deg": 150,
+        "lat": 48.82016,
+        "lon": -3.35327
+      }
+    },
+    {
+      "id": "trestraou",
+      "name": "Trestraou",
+      "large": false,
+      "here": "terre",
+      "dist": 10,
+      "shore": {
+        "d": 10,
+        "deg": 36,
+        "lat": 48.81707,
+        "lon": -3.45992
+      }
+    },
+    {
+      "id": "locquirec",
+      "name": "Locquirec",
+      "large": false,
+      "here": "mer",
+      "dist": 189,
+      "shore": {
+        "d": 189,
+        "deg": 150,
+        "lat": 48.69213,
+        "lon": -3.66431
+      }
+    },
+    {
+      "id": "le-dossen",
+      "name": "Le Dossen",
+      "large": false,
+      "here": "mer",
+      "dist": 31,
+      "shore": {
+        "d": 31,
+        "deg": 222,
+        "lat": 48.70279,
+        "lon": -4.07028
+      }
+    },
+    {
+      "id": "boutrouilles",
+      "name": "Boutrouilles",
+      "large": false,
+      "here": "terre",
+      "dist": 45,
+      "shore": {
+        "d": 45,
+        "deg": 12,
+        "lat": 48.6545,
+        "lon": -4.40957
+      }
+    },
+    {
+      "id": "saint-pabu",
+      "name": "Saint-Pabu",
+      "large": false,
+      "here": "terre",
+      "dist": 24,
+      "shore": {
+        "d": 24,
+        "deg": 354,
+        "lat": 48.57711,
+        "lon": -4.63253
+      }
+    },
+    {
+      "id": "lampaul-ploudalmezeau",
+      "name": "Les Trois Moutons",
+      "large": false,
+      "here": "mer",
+      "dist": 60,
+      "shore": {
+        "d": 60,
+        "deg": 186,
+        "lat": 48.57146,
+        "lon": -4.66259
+      }
+    },
+    {
+      "id": "penfoul",
+      "name": "Penfoul",
+      "large": false,
+      "here": "terre",
+      "dist": 3,
+      "shore": {
+        "d": 3,
+        "deg": 132,
+        "lat": 48.53238,
+        "lon": -4.75447
+      }
+    },
+    {
+      "id": "blancs-sablons",
+      "name": "Les Blancs Sablons",
+      "large": false,
+      "here": "terre",
+      "dist": 71,
+      "shore": {
+        "d": 71,
+        "deg": 282,
+        "lat": 48.37363,
+        "lon": -4.76044
+      }
+    },
+    {
+      "id": "porsmilin",
+      "name": "Porsmilin",
+      "large": false,
+      "here": "terre",
+      "dist": 18,
+      "shore": {
+        "d": 18,
+        "deg": 210,
+        "lat": 48.35556,
+        "lon": -4.67892
+      }
+    },
+    {
+      "id": "petit-minou",
+      "name": "Le Petit Minou",
+      "large": false,
+      "here": "mer",
+      "dist": 79,
+      "shore": {
+        "d": 79,
+        "deg": 354,
+        "lat": 48.3382,
+        "lon": -4.61261
+      }
+    },
+    {
+      "id": "pen-hat",
+      "name": "Anse de Pen Hat",
+      "large": false,
+      "here": "terre",
+      "dist": 4,
+      "shore": {
+        "d": 4,
+        "deg": 312,
+        "lat": 48.27152,
+        "lon": -4.61604
+      }
+    },
+    {
+      "id": "kerloc-h",
+      "name": "Kerloc'h",
+      "large": false,
+      "here": "mer",
+      "dist": 211,
+      "shore": {
+        "d": 211,
+        "deg": 66,
+        "lat": 48.24877,
+        "lon": -4.54709
+      }
+    },
+    {
+      "id": "goulien",
+      "name": "Goulien",
+      "large": false,
+      "here": "terre",
+      "dist": 240,
+      "shore": {
+        "d": 240,
+        "deg": 330,
+        "lat": 48.24037,
+        "lon": -4.54962
+      }
+    },
+    {
+      "id": "lostmarch",
+      "name": "Lostmarc'h",
+      "large": false,
+      "here": "mer",
+      "dist": 164,
+      "shore": {
+        "d": 164,
+        "deg": 324,
+        "lat": 48.21219,
+        "lon": -4.5571
+      }
+    },
+    {
+      "id": "la-palue",
+      "name": "La Palue",
+      "large": false,
+      "here": "mer",
+      "dist": 34,
+      "shore": {
+        "d": 34,
+        "deg": 84,
+        "lat": 48.20103,
+        "lon": -4.55205
+      }
+    },
+    {
+      "id": "pors-ar-vag",
+      "name": "Pors ar Vag",
+      "large": false,
+      "here": "terre",
+      "dist": 76,
+      "shore": {
+        "d": 76,
+        "deg": 288,
+        "lat": 48.16981,
+        "lon": -4.29268
+      }
+    },
+    {
+      "id": "trezmalaouen",
+      "name": "Trezmalaouen",
+      "large": false,
+      "here": "mer",
+      "dist": 173,
+      "shore": {
+        "d": 173,
+        "deg": 102,
+        "lat": 48.11118,
+        "lon": -4.28503
+      }
+    },
+    {
+      "id": "roches-blanches",
+      "name": "Les Roches Blanches",
+      "large": false,
+      "here": "terre",
+      "dist": 20,
+      "shore": {
+        "d": 20,
+        "deg": 0,
+        "lat": 48.10928,
+        "lon": -4.3629
+      }
+    },
+    {
+      "id": "baie-des-trepasses",
+      "name": "Baie des Trépassés",
+      "large": false,
+      "here": "terre",
+      "dist": 146,
+      "shore": {
+        "d": 146,
+        "deg": 294,
+        "lat": 48.04603,
+        "lon": -4.7083
+      }
+    },
+    {
+      "id": "saint-tugen",
+      "name": "Saint-Tugen",
+      "large": false,
+      "here": "terre",
+      "dist": 94,
+      "shore": {
+        "d": 94,
+        "deg": 210,
+        "lat": 48.01407,
+        "lon": -4.59793
+      }
+    },
+    {
+      "id": "la-gamelle",
+      "name": "La Gamelle",
+      "large": false,
+      "here": "mer",
+      "dist": 418,
+      "shore": {
+        "d": 418,
+        "deg": 12,
+        "lat": 48.01017,
+        "lon": -4.54083
+      }
+    },
+    {
+      "id": "gwendrez",
+      "name": "Gwendrez",
+      "large": false,
+      "here": "terre",
+      "dist": 108,
+      "shore": {
+        "d": 108,
+        "deg": 240,
+        "lat": 47.99032,
+        "lon": -4.47945
+      }
+    },
+    {
+      "id": "penhors",
+      "name": "Penhors",
+      "large": false,
+      "here": "mer",
+      "dist": 63,
+      "shore": {
+        "d": 63,
+        "deg": 48,
+        "lat": 47.93468,
+        "lon": -4.39708
+      }
+    },
+    {
+      "id": "tronoen",
+      "name": "Tronoën",
+      "large": false,
+      "here": "mer",
+      "dist": 56,
+      "shore": {
+        "d": 56,
+        "deg": 60,
+        "lat": 47.85595,
+        "lon": -4.34995
+      }
+    },
+    {
+      "id": "la-torche",
+      "name": "La Torche",
+      "large": false,
+      "here": "mer",
+      "dist": 1,
+      "shore": {
+        "d": 1,
+        "deg": 0,
+        "lat": 47.83701,
+        "lon": -4.3495
+      }
+    },
+    {
+      "id": "pors-carn",
+      "name": "Pors Carn",
+      "large": false,
+      "here": "mer",
+      "dist": 65,
+      "shore": {
+        "d": 65,
+        "deg": 138,
+        "lat": 47.82807,
+        "lon": -4.35602
+      }
+    },
+    {
+      "id": "le-kerou",
+      "name": "Le Kérou",
+      "large": false,
+      "here": "terre",
+      "dist": 116,
+      "shore": {
+        "d": 116,
+        "deg": 192,
+        "lat": 47.76768,
+        "lon": -3.56312
+      }
+    },
+    {
+      "id": "guidel",
+      "name": "Guidel-Plages",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 36,
+        "lat": 47.76265,
+        "lon": -3.52322
+      }
+    },
+    {
+      "id": "le-loch",
+      "name": "Le Loch",
+      "large": false,
+      "here": "terre",
+      "dist": 29,
+      "shore": {
+        "d": 29,
+        "deg": 246,
+        "lat": 47.75459,
+        "lon": -3.51475
+      }
+    },
+    {
+      "id": "fort-bloque",
+      "name": "Fort-Bloqué",
+      "large": false,
+      "here": "mer",
+      "dist": 65,
+      "shore": {
+        "d": 65,
+        "deg": 48,
+        "lat": 47.73389,
+        "lon": -3.49945
+      }
+    },
+    {
+      "id": "kaolins",
+      "name": "Les Kaolins",
+      "large": false,
+      "here": "terre",
+      "dist": 46,
+      "shore": {
+        "d": 46,
+        "deg": 210,
+        "lat": 47.72414,
+        "lon": -3.48991
+      }
+    },
+    {
+      "id": "toulhars",
+      "name": "Toulhars",
+      "large": false,
+      "here": "terre",
+      "dist": 45,
+      "shore": {
+        "d": 45,
+        "deg": 138,
+        "lat": 47.7042,
+        "lon": -3.3828
+      }
+    },
+    {
+      "id": "gavres",
+      "name": "Gâvres",
+      "large": false,
+      "here": "mer",
+      "dist": 55,
+      "shore": {
+        "d": 55,
+        "deg": 0,
+        "lat": 47.69449,
+        "lon": -3.3284
+      }
+    },
+    {
+      "id": "kervegant",
+      "name": "Kervégant",
+      "large": false,
+      "here": "terre",
+      "dist": 43,
+      "shore": {
+        "d": 43,
+        "deg": 222,
+        "lat": 47.65392,
+        "lon": -3.22938
+      }
+    },
+    {
+      "id": "kerhillio",
+      "name": "Kerhillio",
+      "large": false,
+      "here": "terre",
+      "dist": 9,
+      "shore": {
+        "d": 9,
+        "deg": 252,
+        "lat": 47.61598,
+        "lon": -3.18111
+      }
+    },
+    {
+      "id": "sainte-barbe",
+      "name": "Sainte-Barbe",
+      "large": false,
+      "here": "mer",
+      "dist": 58,
+      "shore": {
+        "d": 58,
+        "deg": 72,
+        "lat": 47.58536,
+        "lon": -3.14427
+      }
+    },
+    {
+      "id": "penthievre",
+      "name": "Penthièvre",
+      "large": false,
+      "here": "mer",
+      "dist": 188,
+      "shore": {
+        "d": 188,
+        "deg": 84,
+        "lat": 47.54218,
+        "lon": -3.13852
+      }
+    },
+    {
+      "id": "port-blanc",
+      "name": "Port Blanc",
+      "large": false,
+      "here": "mer",
+      "dist": 78,
+      "shore": {
+        "d": 78,
+        "deg": 66,
+        "lat": 47.52248,
+        "lon": -3.15436
+      }
+    },
+    {
+      "id": "port-rhu",
+      "name": "Port Rhu",
+      "large": false,
+      "here": "mer",
+      "dist": 5,
+      "shore": {
+        "d": 5,
+        "deg": 60,
+        "lat": 47.51602,
+        "lon": -3.15154
+      }
+    },
+    {
+      "id": "port-bara",
+      "name": "Port Bara",
+      "large": false,
+      "here": "mer",
+      "dist": 3,
+      "shore": {
+        "d": 3,
+        "deg": 138,
+        "lat": 47.51328,
+        "lon": -3.15088
+      }
+    },
+    {
+      "id": "quiberon-grande-plage",
+      "name": "Grande Plage",
+      "large": false,
+      "here": "terre",
+      "dist": 56,
+      "shore": {
+        "d": 56,
+        "deg": 210,
+        "lat": 47.47806,
+        "lon": -3.11637
+      }
+    },
+    {
+      "id": "donnant",
+      "name": "Donnant",
+      "large": false,
+      "here": "terre",
+      "dist": 15,
+      "shore": {
+        "d": 15,
+        "deg": 108,
+        "lat": 47.33126,
+        "lon": -3.24371
+      }
+    },
+    {
+      "id": "la-govelle",
+      "name": "La Govelle",
+      "large": false,
+      "here": "terre",
+      "dist": 66,
+      "shore": {
+        "d": 66,
+        "deg": 192,
+        "lat": 47.26992,
+        "lon": -2.47018
+      }
+    },
+    {
+      "id": "la-baule",
+      "name": "La Baule",
+      "large": false,
+      "here": "mer",
+      "dist": 230,
+      "shore": {
+        "d": 230,
+        "deg": 354,
+        "lat": 47.28086,
+        "lon": -2.39692
+      }
+    },
+    {
+      "id": "la-courance",
+      "name": "La Courance",
+      "large": false,
+      "here": "terre",
+      "dist": 64,
+      "shore": {
+        "d": 64,
+        "deg": 186,
+        "lat": 47.23953,
+        "lon": -2.27339
+      }
+    },
+    {
+      "id": "gohaud",
+      "name": "Gohaud",
+      "large": false,
+      "here": "terre",
+      "dist": 39,
+      "shore": {
+        "d": 39,
+        "deg": 270,
+        "lat": 47.1908,
+        "lon": -2.16131
+      }
+    },
+    {
+      "id": "prefailles",
+      "name": "Préfailles",
+      "large": false,
+      "here": "terre",
+      "dist": 28,
+      "shore": {
+        "d": 28,
+        "deg": 252,
+        "lat": 47.12772,
+        "lon": -2.22195
+      }
+    },
+    {
+      "id": "saint-jean-de-monts",
+      "name": "Saint-Jean-de-Monts",
+      "large": false,
+      "here": "terre",
+      "dist": 180,
+      "shore": {
+        "d": 180,
+        "deg": 210,
+        "lat": 46.7846,
+        "lon": -2.07718
+      }
+    },
+    {
+      "id": "demoiselles",
+      "name": "Les Demoiselles",
+      "large": false,
+      "here": "mer",
+      "dist": 58,
+      "shore": {
+        "d": 58,
+        "deg": 60,
+        "lat": 46.74696,
+        "lon": -2.01765
+      }
+    },
+    {
+      "id": "saint-gilles",
+      "name": "Grande Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 48,
+        "lat": 46.69067,
+        "lon": -1.9409
+      }
+    },
+    {
+      "id": "la-sauzaie",
+      "name": "La Sauzaie",
+      "large": false,
+      "here": "terre",
+      "dist": 1,
+      "shore": {
+        "d": 1,
+        "deg": 144,
+        "lat": 46.63899,
+        "lon": -1.89599
+      }
+    },
+    {
+      "id": "bretignolles-dunes",
+      "name": "Les Dunes",
+      "large": false,
+      "here": "mer",
+      "dist": 54,
+      "shore": {
+        "d": 54,
+        "deg": 36,
+        "lat": 46.61059,
+        "lon": -1.85809
+      }
+    },
+    {
+      "id": "sauveterre",
+      "name": "Sauveterre",
+      "large": false,
+      "here": "mer",
+      "dist": 298,
+      "shore": {
+        "d": 298,
+        "deg": 78,
+        "lat": 46.55406,
+        "lon": -1.83389
+      }
+    },
+    {
+      "id": "l-aubraie",
+      "name": "L'Aubraie",
+      "large": false,
+      "here": "mer",
+      "dist": 63,
+      "shore": {
+        "d": 63,
+        "deg": 78,
+        "lat": 46.50412,
+        "lon": -1.8161
+      }
+    },
+    {
+      "id": "sables-grande-plage",
+      "name": "La Grande Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 58,
+      "shore": {
+        "d": 58,
+        "deg": 6,
+        "lat": 46.49441,
+        "lon": -1.78262
+      }
+    },
+    {
+      "id": "le-tanchet",
+      "name": "Le Tanchet",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 54,
+        "lat": 46.48572,
+        "lon": -1.76675
+      }
+    },
+    {
+      "id": "clemenceau",
+      "name": "Clemenceau",
+      "large": false,
+      "here": "terre",
+      "dist": 213,
+      "shore": {
+        "d": 213,
+        "deg": 144,
+        "lat": 46.40895,
+        "lon": -1.54287
+      }
+    },
+    {
+      "id": "les-conches",
+      "name": "Les Conches",
+      "large": false,
+      "here": "mer",
+      "dist": 58,
+      "shore": {
+        "d": 58,
+        "deg": 42,
+        "lat": 46.40228,
+        "lon": -1.5118
+      }
+    },
+    {
+      "id": "la-terriere",
+      "name": "La Terrière",
+      "large": false,
+      "here": "mer",
+      "dist": 59,
+      "shore": {
+        "d": 59,
+        "deg": 78,
+        "lat": 46.35181,
+        "lon": -1.47325
+      }
+    },
+    {
+      "id": "la-tranche",
+      "name": "La Tranche-sur-Mer",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 318,
+        "lat": 46.34201,
+        "lon": -1.43443
+      }
+    },
+    {
+      "id": "petit-bec",
+      "name": "Le Petit Bec",
+      "large": false,
+      "here": "mer",
+      "dist": 59,
+      "shore": {
+        "d": 59,
+        "deg": 216,
+        "lat": 46.25747,
+        "lon": -1.50845
+      }
+    },
+    {
+      "id": "la-couarde",
+      "name": "La Couarde",
+      "large": false,
+      "here": "mer",
+      "dist": 69,
+      "shore": {
+        "d": 69,
+        "deg": 36,
+        "lat": 46.1879,
+        "lon": -1.42098
+      }
+    },
+    {
+      "id": "gouillauds",
+      "name": "Les Gouillauds",
+      "large": false,
+      "here": "terre",
+      "dist": 4,
+      "shore": {
+        "d": 4,
+        "deg": 234,
+        "lat": 46.17008,
+        "lon": -1.37804
+      }
+    },
+    {
+      "id": "les-grenettes",
+      "name": "Les Grenettes",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 6,
+        "lat": 46.15515,
+        "lon": -1.35192
+      }
+    },
+    {
+      "id": "chassiron",
+      "name": "Chassiron",
+      "large": false,
+      "here": "mer",
+      "dist": 54,
+      "shore": {
+        "d": 54,
+        "deg": 162,
+        "lat": 46.04804,
+        "lon": -1.41118
+      }
+    },
+    {
+      "id": "les-huttes",
+      "name": "Les Huttes",
+      "large": false,
+      "here": "mer",
+      "dist": 63,
+      "shore": {
+        "d": 63,
+        "deg": 78,
+        "lat": 46.02002,
+        "lon": -1.40141
+      }
+    },
+    {
+      "id": "chaucre",
+      "name": "Chaucre",
+      "large": false,
+      "here": "mer",
+      "dist": 59,
+      "shore": {
+        "d": 59,
+        "deg": 120,
+        "lat": 45.98854,
+        "lon": -1.38994
+      }
+    },
+    {
+      "id": "domino",
+      "name": "Domino",
+      "large": false,
+      "here": "mer",
+      "dist": 63,
+      "shore": {
+        "d": 63,
+        "deg": 96,
+        "lat": 45.96254,
+        "lon": -1.3868
+      }
+    },
+    {
+      "id": "la-cotiniere",
+      "name": "La Cotinière",
+      "large": false,
+      "here": "mer",
+      "dist": 94,
+      "shore": {
+        "d": 94,
+        "deg": 48,
+        "lat": 45.91366,
+        "lon": -1.331
+      }
+    },
+    {
+      "id": "vert-bois",
+      "name": "Vert-Bois",
+      "large": false,
+      "here": "mer",
+      "dist": 59,
+      "shore": {
+        "d": 59,
+        "deg": 48,
+        "lat": 45.88175,
+        "lon": -1.26874
+      }
+    },
+    {
+      "id": "saint-trojan",
+      "name": "Saint-Trojan",
+      "large": false,
+      "here": "mer",
+      "dist": 64,
+      "shore": {
+        "d": 64,
+        "deg": 66,
+        "lat": 45.83363,
+        "lon": -1.24785
+      }
+    },
+    {
+      "id": "cote-sauvage",
+      "name": "La Côte Sauvage",
+      "large": false,
+      "here": "mer",
+      "dist": 129,
+      "shore": {
+        "d": 129,
+        "deg": 90,
+        "lat": 45.752,
+        "lon": -1.24134
+      }
+    },
+    {
+      "id": "la-coubre",
+      "name": "La Coubre",
+      "large": false,
+      "here": "terre",
+      "dist": 139,
+      "shore": {
+        "d": 139,
+        "deg": 264,
+        "lat": 45.69607,
+        "lon": -1.23518
+      }
+    },
+    {
+      "id": "pontaillac",
+      "name": "Pontaillac",
+      "large": false,
+      "here": "terre",
+      "dist": 199,
+      "shore": {
+        "d": 199,
+        "deg": 174,
+        "lat": 45.62722,
+        "lon": -1.05423
+      }
+    },
+    {
+      "id": "grande-conche",
+      "name": "La Grande Conche",
+      "large": false,
+      "here": "mer",
+      "dist": 158,
+      "shore": {
+        "d": 158,
+        "deg": 54,
+        "lat": 45.61663,
+        "lon": -1.01476
+      }
+    },
+    {
+      "id": "saint-nicolas",
+      "name": "Saint-Nicolas",
+      "large": false,
+      "here": "mer",
+      "dist": 103,
+      "shore": {
+        "d": 103,
+        "deg": 102,
+        "lat": 45.55361,
+        "lon": -1.09701
+      }
+    },
+    {
+      "id": "soulac",
+      "name": "Soulac-sur-Mer",
+      "large": false,
+      "here": "terre",
+      "dist": 150,
+      "shore": {
+        "d": 150,
+        "deg": 300,
+        "lat": 45.51517,
+        "lon": -1.13067
+      }
+    },
+    {
+      "id": "amelie",
+      "name": "L'Amélie",
+      "large": false,
+      "here": "terre",
+      "dist": 66,
+      "shore": {
+        "d": 66,
+        "deg": 288,
+        "lat": 45.48648,
+        "lon": -1.15081
+      }
+    },
+    {
+      "id": "le-gurp",
+      "name": "Le Gurp",
+      "large": false,
+      "here": "mer",
+      "dist": 81,
+      "shore": {
+        "d": 81,
+        "deg": 102,
+        "lat": 45.43335,
+        "lon": -1.15398
+      }
+    },
+    {
+      "id": "montalivet",
+      "name": "Montalivet",
+      "large": false,
+      "here": "mer",
+      "dist": 20,
+      "shore": {
+        "d": 20,
+        "deg": 78,
+        "lat": 45.37904,
+        "lon": -1.15975
+      }
+    },
+    {
+      "id": "le-pin-sec",
+      "name": "Le Pin Sec",
+      "large": false,
+      "here": "mer",
+      "dist": 59,
+      "shore": {
+        "d": 59,
+        "deg": 108,
+        "lat": 45.26754,
+        "lon": -1.16649
+      }
+    },
+    {
+      "id": "hourtin",
+      "name": "Hourtin-Plage",
+      "large": false,
+      "here": "terre",
+      "dist": 40,
+      "shore": {
+        "d": 40,
+        "deg": 270,
+        "lat": 45.2215,
+        "lon": -1.17251
+      }
+    },
+    {
+      "id": "carcans",
+      "name": "Carcans-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 65,
+      "shore": {
+        "d": 65,
+        "deg": 84,
+        "lat": 45.08706,
+        "lon": -1.19208
+      }
+    },
+    {
+      "id": "lacanau",
+      "name": "Lacanau-Océan",
+      "large": false,
+      "here": "mer",
+      "dist": 109,
+      "shore": {
+        "d": 109,
+        "deg": 96,
+        "lat": 45.0009,
+        "lon": -1.20312
+      }
+    },
+    {
+      "id": "le-porge",
+      "name": "Le Porge-Océan",
+      "large": false,
+      "here": "terre",
+      "dist": 31,
+      "shore": {
+        "d": 31,
+        "deg": 258,
+        "lat": 44.89294,
+        "lon": -1.21839
+      }
+    },
+    {
+      "id": "la-jenny",
+      "name": "La Jenny",
+      "large": false,
+      "here": "mer",
+      "dist": 60,
+      "shore": {
+        "d": 60,
+        "deg": 84,
+        "lat": 44.85626,
+        "lon": -1.22384
+      }
+    },
+    {
+      "id": "grand-crohot",
+      "name": "Le Grand Crohot",
+      "large": false,
+      "here": "mer",
+      "dist": 56,
+      "shore": {
+        "d": 56,
+        "deg": 96,
+        "lat": 44.79545,
+        "lon": -1.23509
+      }
+    },
+    {
+      "id": "truc-vert",
+      "name": "Le Truc Vert",
+      "large": false,
+      "here": "mer",
+      "dist": 56,
+      "shore": {
+        "d": 56,
+        "deg": 90,
+        "lat": 44.728,
+        "lon": -1.24829
+      }
+    },
+    {
+      "id": "cap-ferret-horizon",
+      "name": "L'Horizon",
+      "large": false,
+      "here": "terre",
+      "dist": 220,
+      "shore": {
+        "d": 220,
+        "deg": 264,
+        "lat": 44.64479,
+        "lon": -1.26127
+      }
+    },
+    {
+      "id": "petit-nice",
+      "name": "Le Petit Nice",
+      "large": false,
+      "here": "mer",
+      "dist": 63,
+      "shore": {
+        "d": 63,
+        "deg": 132,
+        "lat": 44.56462,
+        "lon": -1.23821
+      }
+    },
+    {
+      "id": "la-salie",
+      "name": "La Salie",
+      "large": false,
+      "here": "mer",
+      "dist": 9,
+      "shore": {
+        "d": 9,
+        "deg": 84,
+        "lat": 44.51801,
+        "lon": -1.25489
+      }
+    },
+    {
+      "id": "bobby",
+      "name": "Bobby",
+      "large": false,
+      "here": "terre",
+      "dist": 15,
+      "shore": {
+        "d": 15,
+        "deg": 264,
+        "lat": 44.48329,
+        "lon": -1.25119
+      }
+    },
+    {
+      "id": "biscarrosse",
+      "name": "Biscarrosse-Plage",
+      "large": false,
+      "here": "terre",
+      "dist": 215,
+      "shore": {
+        "d": 215,
+        "deg": 270,
+        "lat": 44.4475,
+        "lon": -1.25671
+      }
+    },
+    {
+      "id": "mimizan",
+      "name": "Mimizan-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 49,
+      "shore": {
+        "d": 49,
+        "deg": 108,
+        "lat": 44.21386,
+        "lon": -1.29892
+      }
+    },
+    {
+      "id": "lespecier",
+      "name": "Lespecier",
+      "large": false,
+      "here": "terre",
+      "dist": 235,
+      "shore": {
+        "d": 235,
+        "deg": 288,
+        "lat": 44.16485,
+        "lon": -1.308
+      }
+    },
+    {
+      "id": "contis",
+      "name": "Contis-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 59,
+      "shore": {
+        "d": 59,
+        "deg": 114,
+        "lat": 44.09399,
+        "lon": -1.32623
+      }
+    },
+    {
+      "id": "cap-de-l-homy",
+      "name": "Cap de l'Homy",
+      "large": false,
+      "here": "mer",
+      "dist": 64,
+      "shore": {
+        "d": 64,
+        "deg": 102,
+        "lat": 44.03908,
+        "lon": -1.34122
+      }
+    },
+    {
+      "id": "saint-girons",
+      "name": "Saint-Girons-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 64,
+      "shore": {
+        "d": 64,
+        "deg": 108,
+        "lat": 43.95402,
+        "lon": -1.36474
+      }
+    },
+    {
+      "id": "moliets",
+      "name": "Moliets-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 58,
+      "shore": {
+        "d": 58,
+        "deg": 108,
+        "lat": 43.85334,
+        "lon": -1.39462
+      }
+    },
+    {
+      "id": "messanges",
+      "name": "Messanges",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 102,
+        "lat": 43.81589,
+        "lon": -1.40635
+      }
+    },
+    {
+      "id": "vieux-boucau",
+      "name": "Vieux-Boucau",
+      "large": false,
+      "here": "terre",
+      "dist": 65,
+      "shore": {
+        "d": 65,
+        "deg": 282,
+        "lat": 43.79572,
+        "lon": -1.41339
+      }
+    },
+    {
+      "id": "soustons",
+      "name": "Soustons-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 183,
+      "shore": {
+        "d": 183,
+        "deg": 96,
+        "lat": 43.77683,
+        "lon": -1.41854
+      }
+    },
+    {
+      "id": "les-casernes",
+      "name": "Les Casernes",
+      "large": false,
+      "here": "terre",
+      "dist": 201,
+      "shore": {
+        "d": 201,
+        "deg": 282,
+        "lat": 43.71788,
+        "lon": -1.43495
+      }
+    },
+    {
+      "id": "le-penon",
+      "name": "Le Penon",
+      "large": false,
+      "here": "terre",
+      "dist": 126,
+      "shore": {
+        "d": 126,
+        "deg": 282,
+        "lat": 43.70524,
+        "lon": -1.43804
+      }
+    },
+    {
+      "id": "les-bourdaines",
+      "name": "Les Bourdaines",
+      "large": false,
+      "here": "terre",
+      "dist": 5,
+      "shore": {
+        "d": 5,
+        "deg": 252,
+        "lat": 43.69549,
+        "lon": -1.44006
+      }
+    },
+    {
+      "id": "les-estagnots",
+      "name": "Les Estagnots",
+      "large": false,
+      "here": "mer",
+      "dist": 66,
+      "shore": {
+        "d": 66,
+        "deg": 90,
+        "lat": 43.6865,
+        "lon": -1.44118
+      }
+    },
+    {
+      "id": "les-culs-nuls",
+      "name": "Les Culs Nuls",
+      "large": false,
+      "here": "mer",
+      "dist": 138,
+      "shore": {
+        "d": 138,
+        "deg": 96,
+        "lat": 43.67437,
+        "lon": -1.4423
+      }
+    },
+    {
+      "id": "la-nord",
+      "name": "La Nord",
+      "large": false,
+      "here": "mer",
+      "dist": 159,
+      "shore": {
+        "d": 159,
+        "deg": 96,
+        "lat": 43.66785,
+        "lon": -1.44324
+      }
+    },
+    {
+      "id": "la-graviere",
+      "name": "La Gravière",
+      "large": false,
+      "here": "mer",
+      "dist": 145,
+      "shore": {
+        "d": 145,
+        "deg": 126,
+        "lat": 43.66243,
+        "lon": -1.44454
+      }
+    },
+    {
+      "id": "hossegor-centrale",
+      "name": "La Centrale",
+      "large": false,
+      "here": "mer",
+      "dist": 94,
+      "shore": {
+        "d": 94,
+        "deg": 108,
+        "lat": 43.65974,
+        "lon": -1.44569
+      }
+    },
+    {
+      "id": "la-sud",
+      "name": "La Sud",
+      "large": false,
+      "here": "mer",
+      "dist": 168,
+      "shore": {
+        "d": 168,
+        "deg": 90,
+        "lat": 43.6535,
+        "lon": -1.44592
+      }
+    },
+    {
+      "id": "le-prevent",
+      "name": "Le Prévent",
+      "large": false,
+      "here": "terre",
+      "dist": 43,
+      "shore": {
+        "d": 43,
+        "deg": 294,
+        "lat": 43.64966,
+        "lon": -1.44618
+      }
+    },
+    {
+      "id": "le-santocha",
+      "name": "Le Santocha",
+      "large": false,
+      "here": "terre",
+      "dist": 113,
+      "shore": {
+        "d": 113,
+        "deg": 294,
+        "lat": 43.63641,
+        "lon": -1.45078
+      }
+    },
+    {
+      "id": "la-piste",
+      "name": "La Piste",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 108,
+        "lat": 43.62673,
+        "lon": -1.45598
+      }
+    },
+    {
+      "id": "labenne",
+      "name": "Labenne-Océan",
+      "large": false,
+      "here": "mer",
+      "dist": 60,
+      "shore": {
+        "d": 60,
+        "deg": 114,
+        "lat": 43.60118,
+        "lon": -1.47292
+      }
+    },
+    {
+      "id": "ondres",
+      "name": "Ondres",
+      "large": false,
+      "here": "mer",
+      "dist": 58,
+      "shore": {
+        "d": 58,
+        "deg": 126,
+        "lat": 43.5767,
+        "lon": -1.48932
+      }
+    },
+    {
+      "id": "le-metro",
+      "name": "Le Métro",
+      "large": false,
+      "here": "terre",
+      "dist": 185,
+      "shore": {
+        "d": 185,
+        "deg": 300,
+        "lat": 43.54833,
+        "lon": -1.50949
+      }
+    },
+    {
+      "id": "la-barre",
+      "name": "La Barre",
+      "large": false,
+      "here": "eau",
+      "dist": 173,
+      "shore": {
+        "d": 173,
+        "deg": 348,
+        "lat": 43.53002,
+        "lon": -1.52224
+      }
+    },
+    {
+      "id": "les-cavaliers",
+      "name": "Les Cavaliers",
+      "large": false,
+      "here": "terre",
+      "dist": 53,
+      "shore": {
+        "d": 53,
+        "deg": 300,
+        "lat": 43.51674,
+        "lon": -1.53056
+      }
+    },
+    {
+      "id": "les-corsaires",
+      "name": "Les Corsaires",
+      "large": false,
+      "here": "terre",
+      "dist": 150,
+      "shore": {
+        "d": 150,
+        "deg": 282,
+        "lat": 43.50588,
+        "lon": -1.53932
+      }
+    },
+    {
+      "id": "sables-d-or",
+      "name": "Les Sables d'Or",
+      "large": false,
+      "here": "terre",
+      "dist": 184,
+      "shore": {
+        "d": 184,
+        "deg": 294,
+        "lat": 43.49517,
+        "lon": -1.54658
+      }
+    },
+    {
+      "id": "biarritz-grande-plage",
+      "name": "Grande Plage",
+      "large": false,
+      "here": "terre",
+      "dist": 78,
+      "shore": {
+        "d": 78,
+        "deg": 324,
+        "lat": 43.48506,
+        "lon": -1.55906
+      }
+    },
+    {
+      "id": "cote-des-basques",
+      "name": "Côte des Basques",
+      "large": false,
+      "here": "terre",
+      "dist": 18,
+      "shore": {
+        "d": 18,
+        "deg": 282,
+        "lat": 43.47903,
+        "lon": -1.56671
+      }
+    },
+    {
+      "id": "marbella",
+      "name": "Marbella",
+      "large": false,
+      "here": "mer",
+      "dist": 105,
+      "shore": {
+        "d": 105,
+        "deg": 114,
+        "lat": 43.47262,
+        "lon": -1.56981
+      }
+    },
+    {
+      "id": "milady",
+      "name": "Milady",
+      "large": false,
+      "here": "terre",
+      "dist": 70,
+      "shore": {
+        "d": 70,
+        "deg": 108,
+        "lat": 43.46681,
+        "lon": -1.57568
+      }
+    },
+    {
+      "id": "ilbarritz",
+      "name": "Ilbarritz",
+      "large": false,
+      "here": "mer",
+      "dist": 61,
+      "shore": {
+        "d": 61,
+        "deg": 114,
+        "lat": 43.45768,
+        "lon": -1.58091
+      }
+    },
+    {
+      "id": "erretegia",
+      "name": "Erretegia",
+      "large": false,
+      "here": "mer",
+      "dist": 64,
+      "shore": {
+        "d": 64,
+        "deg": 132,
+        "lat": 43.44872,
+        "lon": -1.58781
+      }
+    },
+    {
+      "id": "bidart-centre",
+      "name": "Plage du Centre",
+      "large": false,
+      "here": "mer",
+      "dist": 30,
+      "shore": {
+        "d": 30,
+        "deg": 114,
+        "lat": 43.43739,
+        "lon": -1.59616
+      }
+    },
+    {
+      "id": "uhabia",
+      "name": "Uhabia",
+      "large": false,
+      "here": "terre",
+      "dist": 120,
+      "shore": {
+        "d": 120,
+        "deg": 306,
+        "lat": 43.43163,
+        "lon": -1.6006
+      }
+    },
+    {
+      "id": "parlementia",
+      "name": "Parlementia",
+      "large": false,
+      "here": "mer",
+      "dist": 139,
+      "shore": {
+        "d": 139,
+        "deg": 174,
+        "lat": 43.42646,
+        "lon": -1.61092
+      }
+    },
+    {
+      "id": "avalanche",
+      "name": "Avalanche",
+      "large": false,
+      "here": "terre",
+      "dist": 13,
+      "shore": {
+        "d": 13,
+        "deg": 96,
+        "lat": 43.42499,
+        "lon": -1.61785
+      }
+    },
+    {
+      "id": "cenitz",
+      "name": "Cenitz",
+      "large": false,
+      "here": "mer",
+      "dist": 58,
+      "shore": {
+        "d": 58,
+        "deg": 66,
+        "lat": 43.42361,
+        "lon": -1.62005
+      }
+    },
+    {
+      "id": "lafitenia",
+      "name": "Lafitenia",
+      "large": false,
+      "here": "terre",
+      "dist": 34,
+      "shore": {
+        "d": 34,
+        "deg": 288,
+        "lat": 43.41419,
+        "lon": -1.6282
+      }
+    },
+    {
+      "id": "erromardie",
+      "name": "Erromardie",
+      "large": false,
+      "here": "mer",
+      "dist": 55,
+      "shore": {
+        "d": 55,
+        "deg": 138,
+        "lat": 43.40513,
+        "lon": -1.64554
+      }
+    },
+    {
+      "id": "belharra",
+      "name": "Belharra",
+      "large": true,
+      "here": "mer",
+      "dist": 939,
+      "shore": {
+        "d": 939,
+        "deg": 162,
+        "lat": 43.39497,
+        "lon": -1.69141
+      }
+    },
+    {
+      "id": "socoa",
+      "name": "Socoa",
+      "large": false,
+      "here": "terre",
+      "dist": 33,
+      "shore": {
+        "d": 33,
+        "deg": 54,
+        "lat": 43.39017,
+        "lon": -1.68227
+      }
+    },
+    {
+      "id": "hendaye",
+      "name": "Hendaye",
+      "large": false,
+      "here": "mer",
+      "dist": 160,
+      "shore": {
+        "d": 160,
+        "deg": 156,
+        "lat": 43.37519,
+        "lon": -1.76919
+      }
+    },
+    {
+      "id": "canet",
+      "name": "Canet-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 38,
+      "shore": {
+        "d": 38,
+        "deg": 234,
+        "lat": 42.7038,
+        "lon": 3.03913
+      }
+    },
+    {
+      "id": "la-franqui",
+      "name": "La Franqui",
+      "large": false,
+      "here": "terre",
+      "dist": 3,
+      "shore": {
+        "d": 3,
+        "deg": 162,
+        "lat": 42.93898,
+        "lon": 3.03901
+      }
+    },
+    {
+      "id": "gruissan",
+      "name": "Gruissan",
+      "large": false,
+      "here": "mer",
+      "dist": 66,
+      "shore": {
+        "d": 66,
+        "deg": 294,
+        "lat": 43.09624,
+        "lon": 3.11325
+      }
+    },
+    {
+      "id": "narbonne-plage",
+      "name": "Narbonne-Plage",
+      "large": false,
+      "here": "terre",
+      "dist": 155,
+      "shore": {
+        "d": 155,
+        "deg": 126,
+        "lat": 43.16818,
+        "lon": 3.18055
+      }
+    },
+    {
+      "id": "cap-d-agde",
+      "name": "Cap d'Agde",
+      "large": false,
+      "here": "mer",
+      "dist": 65,
+      "shore": {
+        "d": 65,
+        "deg": 6,
+        "lat": 43.27438,
+        "lon": 3.50098
+      }
+    },
+    {
+      "id": "sete",
+      "name": "Les Trois Digues",
+      "large": false,
+      "here": "mer",
+      "dist": 33,
+      "shore": {
+        "d": 33,
+        "deg": 42,
+        "lat": 43.39322,
+        "lon": 3.67227
+      }
+    },
+    {
+      "id": "palavas",
+      "name": "Palavas-les-Flots",
+      "large": false,
+      "here": "terre",
+      "dist": 18,
+      "shore": {
+        "d": 18,
+        "deg": 204,
+        "lat": 43.52636,
+        "lon": 3.93141
+      }
+    },
+    {
+      "id": "espiguette",
+      "name": "L'Espiguette",
+      "large": false,
+      "here": "terre",
+      "dist": 248,
+      "shore": {
+        "d": 248,
+        "deg": 210,
+        "lat": 43.48257,
+        "lon": 4.13797
+      }
+    },
+    {
+      "id": "carro",
+      "name": "Carro",
+      "large": false,
+      "here": "mer",
+      "dist": 25,
+      "shore": {
+        "d": 25,
+        "deg": 276,
+        "lat": 43.33052,
+        "lon": 5.03919
+      }
+    },
+    {
+      "id": "la-couronne",
+      "name": "La Couronne",
+      "large": false,
+      "here": "mer",
+      "dist": 171,
+      "shore": {
+        "d": 171,
+        "deg": 282,
+        "lat": 43.32882,
+        "lon": 5.06093
+      }
+    },
+    {
+      "id": "sausset",
+      "name": "Sausset-les-Pins",
+      "large": false,
+      "here": "terre",
+      "dist": 150,
+      "shore": {
+        "d": 150,
+        "deg": 186,
+        "lat": 43.32916,
+        "lon": 5.11181
+      }
+    },
+    {
+      "id": "le-prophete",
+      "name": "Le Prophète",
+      "large": false,
+      "here": "mer",
+      "dist": 56,
+      "shore": {
+        "d": 56,
+        "deg": 42,
+        "lat": 43.27608,
+        "lon": 5.35856
+      }
+    },
+    {
+      "id": "marseille-prado",
+      "name": "Le Prado",
+      "large": false,
+      "here": "terre",
+      "dist": 6,
+      "shore": {
+        "d": 6,
+        "deg": 126,
+        "lat": 43.25947,
+        "lon": 5.37406
+      }
+    },
+    {
+      "id": "les-lecques",
+      "name": "Les Lecques",
+      "large": false,
+      "here": "mer",
+      "dist": 34,
+      "shore": {
+        "d": 34,
+        "deg": 42,
+        "lat": 43.17973,
+        "lon": 5.68678
+      }
+    },
+    {
+      "id": "brutal-beach",
+      "name": "Brutal Beach",
+      "large": false,
+      "here": "mer",
+      "dist": 38,
+      "shore": {
+        "d": 38,
+        "deg": 42,
+        "lat": 43.10935,
+        "lon": 5.81101
+      }
+    },
+    {
+      "id": "les-sablettes",
+      "name": "Les Sablettes",
+      "large": false,
+      "here": "mer",
+      "dist": 59,
+      "shore": {
+        "d": 59,
+        "deg": 354,
+        "lat": 43.07853,
+        "lon": 5.89342
+      }
+    },
+    {
+      "id": "almanarre",
+      "name": "L'Almanarre",
+      "large": false,
+      "here": "mer",
+      "dist": 163,
+      "shore": {
+        "d": 163,
+        "deg": 78,
+        "lat": 43.0633,
+        "lon": 6.13096
+      }
+    },
+    {
+      "id": "le-lavandou",
+      "name": "Le Lavandou",
+      "large": false,
+      "here": "mer",
+      "dist": 164,
+      "shore": {
+        "d": 164,
+        "deg": 282,
+        "lat": 43.13191,
+        "lon": 6.36533
+      }
+    },
+    {
+      "id": "frejus",
+      "name": "Fréjus-Plage",
+      "large": false,
+      "here": "mer",
+      "dist": 103,
+      "shore": {
+        "d": 103,
+        "deg": 306,
+        "lat": 43.41104,
+        "lon": 6.73837
+      }
+    },
+    {
+      "id": "cannes-palm-beach",
+      "name": "Palm Beach",
+      "large": false,
+      "here": "mer",
+      "dist": 35,
+      "shore": {
+        "d": 35,
+        "deg": 96,
+        "lat": 43.54097,
+        "lon": 7.03343
+      }
+    },
+    {
+      "id": "fort-carre",
+      "name": "Le Fort Carré",
+      "large": false,
+      "here": "terre",
+      "dist": 8,
+      "shore": {
+        "d": 8,
+        "deg": 264,
+        "lat": 43.58899,
+        "lon": 7.12991
+      }
+    },
+    {
+      "id": "saint-laurent-du-var",
+      "name": "Saint-Laurent-du-Var",
+      "large": false,
+      "here": "mer",
+      "dist": 73,
+      "shore": {
+        "d": 73,
+        "deg": 336,
+        "lat": 43.6478,
+        "lon": 7.20863
+      }
+    },
+    {
+      "id": "nice-castel",
+      "name": "Le Castel",
+      "large": false,
+      "here": "mer",
+      "dist": 80,
+      "shore": {
+        "d": 80,
+        "deg": 18,
+        "lat": 43.69318,
+        "lon": 7.27981
+      }
+    },
+    {
+      "id": "portigliolo",
+      "name": "Portigliolo",
+      "large": false,
+      "here": "terre",
+      "dist": 18,
+      "shore": {
+        "d": 18,
+        "deg": 60,
+        "lat": 41.64658,
+        "lon": 8.86868
+      }
+    },
+    {
+      "id": "ruppione",
+      "name": "Ruppione",
+      "large": false,
+      "here": "mer",
+      "dist": 126,
+      "shore": {
+        "d": 126,
+        "deg": 126,
+        "lat": 41.83633,
+        "lon": 8.76823
+      }
+    },
+    {
+      "id": "chapelle-des-grecs",
+      "name": "La Chapelle des Grecs",
+      "large": false,
+      "here": "mer",
+      "dist": 63,
+      "shore": {
+        "d": 63,
+        "deg": 318,
+        "lat": 41.91212,
+        "lon": 8.72349
+      }
+    },
+    {
+      "id": "capo-di-feno",
+      "name": "Capo di Feno",
+      "large": false,
+      "here": "mer",
+      "dist": 185,
+      "shore": {
+        "d": 185,
+        "deg": 54,
+        "lat": 41.95898,
+        "lon": 8.59781
+      }
+    },
+    {
+      "id": "lava",
+      "name": "Lava",
+      "large": false,
+      "here": "mer",
+      "dist": 54,
+      "shore": {
+        "d": 54,
+        "deg": 138,
+        "lat": 42.01994,
+        "lon": 8.67084
+      }
+    },
+    {
+      "id": "tiuccia",
+      "name": "Tiuccia",
+      "large": false,
+      "here": "terre",
+      "dist": 60,
+      "shore": {
+        "d": 60,
+        "deg": 240,
+        "lat": 42.06373,
+        "lon": 8.73937
+      }
+    },
+    {
+      "id": "arone",
+      "name": "Arone",
+      "large": false,
+      "here": "mer",
+      "dist": 58,
+      "shore": {
+        "d": 58,
+        "deg": 66,
+        "lat": 42.20511,
+        "lon": 8.56664
+      }
+    },
+    {
+      "id": "arinella",
+      "name": "L'Arinella",
+      "large": false,
+      "here": "mer",
+      "dist": 45,
+      "shore": {
+        "d": 45,
+        "deg": 54,
+        "lat": 42.58184,
+        "lon": 8.80224
+      }
+    },
+    {
+      "id": "algajola",
+      "name": "Algajola",
+      "large": false,
+      "here": "terre",
+      "dist": 73,
+      "shore": {
+        "d": 73,
+        "deg": 330,
+        "lat": 42.60956,
+        "lon": 8.87056
+      }
+    },
+    {
+      "id": "bodri",
+      "name": "Bodri",
+      "large": false,
+      "here": "mer",
+      "dist": 60,
+      "shore": {
+        "d": 60,
+        "deg": 114,
+        "lat": 42.63698,
+        "lon": 8.91817
+      }
+    },
+    {
+      "id": "lozari",
+      "name": "Lozari",
+      "large": false,
+      "here": "mer",
+      "dist": 130,
+      "shore": {
+        "d": 130,
+        "deg": 162,
+        "lat": 42.64039,
+        "lon": 9.01249
+      }
+    },
+    {
+      "id": "ostriconi",
+      "name": "Ostriconi",
+      "large": false,
+      "here": "mer",
+      "dist": 190,
+      "shore": {
+        "d": 190,
+        "deg": 114,
+        "lat": 42.66331,
+        "lon": 9.06112
+      }
+    },
+    {
+      "id": "farinole",
+      "name": "Farinole",
+      "large": false,
+      "here": "mer",
+      "dist": 64,
+      "shore": {
+        "d": 64,
+        "deg": 120,
+        "lat": 42.73051,
+        "lon": 9.34108
+      }
+    },
+    {
+      "id": "pinarellu",
+      "name": "Pinarellu",
+      "large": false,
+      "here": "mer",
+      "dist": 420,
+      "shore": {
+        "d": 420,
+        "deg": 162,
+        "lat": 41.67091,
+        "lon": 9.38256
+      }
+    }
+  ],
+  "position_alerts": [],
+  "hosts": [
+    "api.open-meteo.com",
+    "marine-api.open-meteo.com",
+    "tiles.openfreemap.org"
+  ]
+}
