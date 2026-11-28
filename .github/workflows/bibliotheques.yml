@@ -1,0 +1,54 @@
+# Copie la bibliothèque de la carte (MapLibre GL JS) dans le dépôt, depuis npm.
+# Le site la sert alors lui-même : plus aucun CDN (unpkg, jsDelivr) ne reçoit l'adresse IP
+# des visiteurs. À relancer à la main (onglet Actions) pour changer de version.
+name: Bibliothèques
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version de maplibre-gl sur npm
+        default: '5.23.0'
+
+permissions:
+  contents: write
+
+jobs:
+  maplibre:
+    name: Copier MapLibre GL JS dans vendor/
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      # npm vérifie l'empreinte (sha512) du paquet publié avant de l'extraire.
+      - name: Télécharger le paquet npm
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          npm pack "maplibre-gl@${VERSION}" --pack-destination /tmp
+          mkdir -p /tmp/ml
+          tar -xzf "/tmp/maplibre-gl-${VERSION}.tgz" -C /tmp/ml
+          D=vendor/maplibre-gl
+          rm -rf "$D"
+          mkdir -p "$D"
+          cp /tmp/ml/package/dist/maplibre-gl.js /tmp/ml/package/dist/maplibre-gl.css "$D/"
+          cp /tmp/ml/package/LICENSE* "$D/"
+          echo "$VERSION" > "$D/VERSION"
+          ls -la "$D"
+
+      - name: Enregistrer sur main
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor/maplibre-gl
+          if git diff --cached --quiet; then
+            echo "MapLibre ${VERSION} est déjà dans le dépôt."
+            exit 0
+          fi
+          git commit -m "Carte : MapLibre GL JS ${VERSION} servi par le site (plus de CDN)"
+          git push

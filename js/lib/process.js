@@ -1,7 +1,7 @@
 // Transforme les réponses brutes d'Open-Meteo en un modèle prêt à afficher :
 // séries horaires alignées, marée, notes horaires et résumés journaliers par spot.
 
-import { localParts, dayLabels } from './time.js';
+import { localParts, dayLabels, parisMidnight } from './time.js';
 import { rateHour, halfStarsOf, requiredLevel } from './rating.js';
 import { findExtremes, tideStages } from './tide.js';
 import { FORECAST_DAYS } from './api.js';
@@ -25,11 +25,23 @@ function align(axis, times, values) {
   return out;
 }
 
-function firstResponse(fetched) {
-  for (const map of [fetched.weather, fetched.marine, fetched.extended]) {
-    for (const r of map?.values() ?? []) if (r?.hourly?.time?.length) return r;
-  }
+const HOUR = 3600;
+
+function firstTimes(map) {
+  for (const r of map?.values() ?? []) if (r?.hourly?.time?.length) return Array.from(r.hourly.time);
   return null;
+}
+
+/**
+ * Axe de temps commun : celui de la météo (15 jours à partir de minuit). Sans météo, les
+ * mêmes 15 jours d'heures, à partir du début de la prévision marine ou de minuit à Paris
+ * (le relais GFS-Wave ne commence qu'au 8e jour : il ne peut pas servir de référence).
+ */
+function timeAxis(fetched, nowMs) {
+  const weather = firstTimes(fetched.weather);
+  if (weather) return weather;
+  const start = firstTimes(fetched.marine)?.[0] ?? parisMidnight(nowMs);
+  return Array.from({ length: FORECAST_DAYS * 24 }, (_, i) => start + i * HOUR);
 }
 
 // Variables de vagues reprises du modèle de relais (GFS-Wave) quand le modèle principal manque.
@@ -50,9 +62,9 @@ export function nowIndex(times, nowSec = Date.now() / 1000) {
 
 /** Construit le modèle complet. */
 export function buildModel(spots, fetched, nowMs = Date.now()) {
-  const ref = firstResponse(fetched);
-  if (!ref) throw new Error('Aucune donnée exploitable');
-  const times = Array.from(ref.hourly.time);
+  const any = [fetched.weather, fetched.marine, fetched.extended].some((map) => firstTimes(map));
+  if (!any) throw new Error('Aucune donnée exploitable');
+  const times = timeAxis(fetched, nowMs);
   const hours = times.map((t) => localParts(t));
 
   const days = [];

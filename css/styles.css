@@ -2007,6 +2007,57 @@ svg {
   font-size: var(--fs-sm);
 }
 
+/* ───────── Mentions légales ───────── */
+
+/* En-tête réduit au logo (page des mentions légales), à toutes les largeurs. */
+.header-inner.header-inner--simple {
+  grid-template-columns: auto;
+  grid-template-areas: 'brand';
+}
+
+.legal {
+  max-width: 70ch;
+  padding: var(--s6) 0 var(--s7);
+}
+
+.legal-intro {
+  margin-top: var(--s3);
+  color: var(--ink-2);
+  font-size: var(--fs-lg);
+}
+
+.legal section {
+  margin-top: var(--s6);
+}
+
+.legal h2 {
+  margin-bottom: var(--s3);
+}
+
+.legal p + p,
+.legal ul + p {
+  margin-top: var(--s3);
+}
+
+.legal ul {
+  margin: var(--s3) 0 0;
+  padding-left: 1.2em;
+}
+
+.legal li + li {
+  margin-top: var(--s2);
+}
+
+.legal-updated {
+  margin-top: var(--s6);
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+
+.legal .btn {
+  margin-top: var(--s4);
+}
+
 /* ───────── Pied de page ───────── */
 
 .site-footer {
@@ -2059,6 +2110,14 @@ svg {
 
 .site-footer li + li {
   margin-top: 6px;
+}
+
+.footer-legal {
+  margin-top: var(--s5);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--border);
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
 }
 
 .view[hidden] {

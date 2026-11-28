@@ -119,6 +119,8 @@ export async function initMap(el, spots, { open, getData }) {
   }
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
+  // Vérifications automatiques (?verif) : la carte est exposée pour contrôler la position des spots.
+  if (new URLSearchParams(window.location.search).has('verif')) window.surfsiteMap = map;
   map.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
   // Noms de lieux en français quand la carte les connaît (sinon le nom local).
   map.on('style.load', () => localizeLabels(map));

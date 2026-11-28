@@ -4,20 +4,98 @@ Lancée par GitHub Actions (.github/workflows/verifications.yml) :
     python tests/live/navigateur.py http://127.0.0.1:8000/ captures
 
 Charge l'accueil et des fiches spot sur ordinateur et sur mobile, vérifie le top 10,
-les 15 jours, les 124 pastilles de la carte, les erreurs de console et les requêtes
-en échec, zoome sur quelques spots pour contrôler leur position sur la côte, et
-enregistre des captures d'écran dans le dossier de sortie.
+les 15 jours, une pastille par spot sur la carte, les erreurs de console et les requêtes
+en échec, contrôle la position de chaque spot par rapport à la mer sur le vrai fond de
+carte, et enregistre des captures d'écran dans le dossier de sortie.
 """
 import json
 import os
 import shutil
 import sys
 import time
+from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
 ON_CI = bool(os.environ.get("GITHUB_ACTIONS"))
 ZOOM_SPOTS = ["la-nord", "la-torche", "cote-des-basques", "etretat"]
+SPOT_COUNT = "import(new URL('js/data/spots.js', location.href).href).then((m) => m.SPOTS.length)"
+# Services extérieurs annoncés dans mentions-legales.html : tout autre domaine contacté doit y être ajouté.
+EXPECTED_HOSTS = ("open-meteo.com", "openfreemap.org", "unpkg.com", "jsdelivr.net")
+
+# Position de chaque spot sur le vrai fond de carte (OpenFreeMap, polygones de mer d'OpenStreetMap) :
+# zoom 13 sur le spot, puis recherche de la mer (ou de la terre, pour un spot en mer) sur des cercles
+# de plus en plus grands autour du point. Un spot doit être au bord de l'eau.
+POSITION_PROBE = """
+async ({ maxMs }) => {
+  const map = window.surfsiteMap;
+  if (!map) return { error: 'carte non exposée (paramètre ?verif)' };
+  const { SPOTS } = await import(new URL('js/data/spots.js', location.href).href);
+  const layers = map.getStyle().layers.filter((l) => l.type === 'fill' && l['source-layer'] === 'water').map((l) => l.id);
+  if (!layers.length) return { error: 'couche « water » absente du style' };
+  const canvas = map.getCanvas();
+  const W = canvas.clientWidth;
+  const H = canvas.clientHeight;
+  const idle = () => new Promise((resolve) => {
+    const timer = setTimeout(resolve, 8000);
+    map.once('idle', () => { clearTimeout(timer); resolve(); });
+  });
+  const kind = (lng, lat) => {
+    const p = map.project([lng, lat]);
+    if (p.x < 2 || p.y < 2 || p.x > W - 2 || p.y > H - 2) return 'hors-cadre';
+    const f = map.queryRenderedFeatures([p.x, p.y], { layers });
+    if (!f.length) return 'terre';
+    return f.some((x) => x.properties.class === 'ocean') ? 'mer' : 'eau';
+  };
+  const offset = (lat, lon, d, deg) => {
+    const b = (deg * Math.PI) / 180;
+    const R = 6371000;
+    return [
+      lon + ((d * Math.sin(b)) / (R * Math.cos((lat * Math.PI) / 180))) * (180 / Math.PI),
+      lat + ((d * Math.cos(b)) / R) * (180 / Math.PI),
+    ];
+  };
+  const RADII = [25, 50, 80, 120, 170, 230, 300, 400, 500, 650, 800, 1000, 1250, 1500, 2000];
+  const DIRS = 24;
+  const t0 = performance.now();
+  const out = [];
+  for (const s of SPOTS) {
+    if (performance.now() - t0 > maxMs) break;
+    map.jumpTo({ center: [s.lon, s.lat], zoom: 13 });
+    await idle();
+    const here = kind(s.lon, s.lat);
+    const want = here === 'mer' ? 'terre' : 'mer';
+    let hit = null;
+    for (const r of RADII) {
+      for (let k = 0; k < DIRS && !hit; k++) {
+        const deg = (360 / DIRS) * k;
+        const [lng, lat] = offset(s.lat, s.lon, r, deg);
+        if (kind(lng, lat) === want) hit = { r, deg, lat: +lat.toFixed(4), lon: +lng.toFixed(4) };
+      }
+      if (hit) break;
+    }
+    out.push({ id: s.id, name: s.name, large: (s.hazards || []).includes('large'), here, dist: hit ? hit.r : null, toward: hit });
+  }
+  return { total: SPOTS.length, out };
+}
+"""
+
+
+def judge_position(r):
+    """Message si le spot n'est pas au bord de l'eau, avec sa gravité ; None sinon."""
+    if r["large"]:  # récif au large (Belharra) : en mer par définition
+        return None
+    d = r["dist"]
+    far = "plus de 2 km" if d is None else f"{d} m"
+    hint = f" (vers {r['toward']['lat']}, {r['toward']['lon']})" if r.get("toward") else ""
+    if r["here"] == "mer":
+        if d is None or d > 1200:
+            return ("error" if d is None else "warning", f"{r['name']} ({r['id']}) : en mer, côte à {far}{hint}")
+        return None
+    if d is None or d > 500:
+        where = "sur un plan d'eau intérieur" if r["here"] == "eau" else "dans les terres"
+        return ("error" if d is None else "warning", f"{r['name']} ({r['id']}) : {where}, mer à {far}{hint}")
+    return None
 
 
 def annotate(kind, title, message):
@@ -29,6 +107,7 @@ def main(base, out, prepare=None, executable=None):
     os.makedirs(out, exist_ok=True)
     report = {"console": [], "network": [], "failed": [], "checks": {}, "problems": []}
     tiles = {"ok": 0, "ko": 0}
+    hosts = set()
 
     def shot(page, name, **kw):
         page.screenshot(path=os.path.join(out, f"{name}.png"), **kw)
@@ -57,6 +136,7 @@ def main(base, out, prepare=None, executable=None):
                 report["failed"].append(f"{r.url[:140]} (HTTP {r.status})")
 
         page.on("response", on_response)
+        page.on("request", lambda r: hosts.add(urlparse(r.url).hostname or ""))
 
     def check(name, ok, detail=""):
         report["checks"][name] = {"ok": bool(ok), "detail": detail}
@@ -97,6 +177,7 @@ def main(base, out, prepare=None, executable=None):
         banner = page.evaluate("(() => { const b = document.querySelector('#banner'); return b && !b.hidden ? b.innerText.trim() : ''; })()")
         chips = page.eval_on_selector_all("#day-picker .day-chip", "els => els.length")
         markers = page.eval_on_selector_all(".marker", "els => els.length")
+        expected = page.evaluate(SPOT_COUNT)
         canvas = page.query_selector(".maplibregl-canvas") is not None
         fallback = page.query_selector(".map-fallback")
 
@@ -104,10 +185,12 @@ def main(base, out, prepare=None, executable=None):
         check("Statut", "Mis à jour" in status, status)
         check("15 jours", chips == 15, f"{chips} jours")
         check("Carte", canvas and not fallback, fallback.inner_text() if fallback else "MapLibre chargé")
-        check("Pastilles", markers == 124, f"{markers} pastilles")
+        check("Pastilles", markers == expected, f"{markers} pastilles pour {expected} spots")
         check("Fond de carte", tiles["ok"] > 0 and tiles["ko"] == 0, f"{tiles['ok']} réponses OpenFreeMap, {tiles['ko']} en erreur")
         if banner:
             report["checks"]["Bandeau"] = {"ok": True, "detail": banner}
+        legal_link = page.query_selector(".site-footer a[href='mentions-legales.html']")
+        check("Lien vers les mentions légales", legal_link is not None, "dans le pied de page" if legal_link else "absent")
         shot(page, "01-accueil", full_page=True)
 
         # Fenêtre d'info d'une pastille.
@@ -158,6 +241,37 @@ def main(base, out, prepare=None, executable=None):
         page.wait_for_selector("#search-results [role=option]", timeout=5_000)
         found = page.eval_on_selector_all("#search-results [role=option]", "els => els.length")
         check("Recherche", found > 0, f"{found} résultats pour « hossegor »")
+
+        # Position de chaque spot par rapport à la mer, sur le vrai fond de carte.
+        if canvas and markers and tiles["ko"] == 0:
+            page.goto(base + "?verif#/", wait_until="domcontentloaded")
+            wait_home(page)
+            wait_map(page)
+            t0 = time.time()
+            res = page.evaluate(POSITION_PROBE, {"maxMs": 420_000})
+            if res.get("error"):
+                check("Position des spots", False, res["error"])
+            else:
+                report["positions"] = res["out"]
+                verdicts = [v for v in (judge_position(r) for r in res["out"]) if v]
+                report["position_alerts"] = [msg for _, msg in verdicts]
+                done = len(res["out"])
+                gross = [msg for level, msg in verdicts if level == "error"]
+                detail = f"{done}/{res['total']} spots contrôlés en {time.time() - t0:.0f} s, {len(verdicts)} à revoir"
+                check("Position des spots", not gross, detail)
+                if done < res["total"]:
+                    report["position_alerts"].insert(0, f"Contrôle partiel : {done} spots sur {res['total']} (temps limité).")
+
+        # Mentions légales et confidentialité.
+        page.goto(base + "mentions-legales.html", wait_until="domcontentloaded")
+        page.wait_for_timeout(400)
+        title = page.inner_text("h1")
+        check("Mentions légales", "Mentions légales" in title and page.query_selector("#hebergeur") is not None, title)
+        shot(page, "09-mentions-legales", full_page=True)
+
+        # Ni cookie, ni service extérieur absent de la page de confidentialité.
+        cookies = ctx.cookies()
+        check("Aucun cookie", not cookies, ", ".join(f"{c['name']} ({c['domain']})" for c in cookies) or "aucun cookie déposé")
         ctx.close()
 
         # ── Mobile ──
@@ -185,6 +299,11 @@ def main(base, out, prepare=None, executable=None):
         m.close()
         browser.close()
 
+    external = sorted(h for h in hosts if h and h not in ("127.0.0.1", "localhost"))
+    report["hosts"] = external
+    unknown = [h for h in external if not h.endswith(EXPECTED_HOSTS)]
+    check("Services extérieurs", not unknown, f"inattendu : {', '.join(unknown)}" if unknown else ", ".join(external) or "aucun")
+
     errors = [c for c in report["console"] if not c.startswith("warning")]
     if errors:
         report["problems"].append(f"{len(errors)} erreur(s) dans la console")
@@ -197,6 +316,8 @@ def main(base, out, prepare=None, executable=None):
         annotate("warning", "Open-Meteo injoignable par moments (réseau GitHub)", "\n".join(report["network"][:10]))
     if report["failed"]:
         annotate("warning", "Requêtes en échec", "\n".join(report["failed"][:25]))
+    if report.get("position_alerts"):
+        annotate("warning", "Spots à replacer au bord de l'eau", "\n".join(report["position_alerts"][:60]))
     for prob in report["problems"]:
         annotate("error", "Problème", prob)
     with open(os.path.join(out, "navigateur.json"), "w", encoding="utf-8") as f:

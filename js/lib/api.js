@@ -1,13 +1,21 @@
 // Client Open-Meteo : prévisions marines (houle, marée, eau) + météo (vent, air, ciel).
-// Les spots sont regroupés par lots (plusieurs coordonnées par requête) et les réponses
-// sont gardées en cache dans le navigateur pour ménager le quota gratuit
-// (600 appels/minute, 5 000/heure, 10 000/jour par adresse IP).
+// Les spots voisins partagent un même point de prévision, les points sont envoyés par lots
+// (plusieurs coordonnées par requête) et les réponses sont gardées en cache dans le
+// navigateur pour ménager le quota gratuit (600 appels/minute, 5 000/heure, 10 000/jour
+// par adresse IP ; un appel « pèse » lieux × jours/14 × variables/10).
 
-import { TZ, localParts } from './time.js';
+import { TZ, localParts, todayKey } from './time.js';
+import { distanceKm } from './geo.js';
 
 export const MARINE_URL = 'https://marine-api.open-meteo.com/v1/marine';
 export const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
 export const FORECAST_DAYS = 15;
+// Horizon du modèle marin principal (Météo-France MFWAM) : inutile de demander plus.
+export const MARINE_DAYS = 10;
+// Le relais GFS-Wave n'est demandé qu'à partir de ce jour (0 = aujourd'hui).
+export const RELAY_FROM_DAY = 7;
+// Spots plus proches que ça : même point de prévision (les mailles des modèles font 1 à 25 km).
+export const SHARE_KM = 4;
 
 export const MARINE_HOURLY = [
   'wave_height', 'wave_direction', 'wave_period',
@@ -74,15 +82,61 @@ function marineParams(days) {
   };
 }
 
-function extendedParams() {
+function addDays(key, n) {
+  const d = new Date(`${key}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Relais GFS-Wave : seulement les jours où le modèle principal risque de manquer
+ * (à partir du 8e), sauf `full` : tout l'horizon, quand le modèle principal a échoué.
+ */
+export function extendedParams({ full = false, today = todayKey() } = {}) {
+  const span = full
+    ? { forecast_days: FORECAST_DAYS }
+    : { start_date: addDays(today, RELAY_FROM_DAY), end_date: addDays(today, FORECAST_DAYS - 1) };
   return {
     hourly: EXT_HOURLY.join(','),
     models: EXT_MODEL,
     timezone: TZ,
     timeformat: 'unixtime',
-    forecast_days: FORECAST_DAYS,
+    ...span,
     cell_selection: 'sea',
   };
+}
+
+/**
+ * Regroupe les spots proches (moins de SHARE_KM) sur un même point de prévision : deux spots
+ * voisins tombent de toute façon dans la même maille des modèles. Chaque spot garde ses propres
+ * réglages (orientation, fenêtre de houle, vent offshore) pour le calcul de sa note.
+ */
+export function forecastPoints(spots, shareKm = SHARE_KM) {
+  const points = [];
+  for (const spot of spots) {
+    let best = null;
+    let bestKm = Infinity;
+    for (const p of points) {
+      const km = distanceKm(spot.lat, spot.lon, p.lat, p.lon);
+      if (km < bestKm) {
+        bestKm = km;
+        best = p;
+      }
+    }
+    if (best && bestKm <= shareKm) best.spots.push(spot);
+    else points.push({ lat: spot.lat, lon: spot.lon, spots: [spot] });
+  }
+  return points;
+}
+
+/** Poids d'un chargement complet en « appels » Open-Meteo (pour rester loin des quotas). */
+export function loadWeight(nPoints) {
+  const w = (days, vars) => nPoints * (days / 14) * (vars / 10);
+  return (
+    w(FORECAST_DAYS, WEATHER_HOURLY.length + WEATHER_DAILY.length) +
+    w(MARINE_DAYS, MARINE_HOURLY.length) +
+    w(FORECAST_DAYS - RELAY_FROM_DAY, EXT_HOURLY.length)
+  );
 }
 
 async function openCache() {
@@ -181,12 +235,14 @@ const asList = (data) => (Array.isArray(data) ? data : [data]);
 
 /**
  * Télécharge les prévisions de tous les spots.
- * Renvoie { weather, marine, extended : Map(id → réponse), fetchedAt, stale, errors, marineDays }.
+ * Renvoie { weather, marine, extended : Map(id du spot → réponse), points, fetchedAt, stale,
+ * errors, marineDays }. Les spots d'un même point de prévision partagent la même réponse.
  */
 export async function fetchForecasts(spots, { force = false, onProgress } = {}) {
   const cache = await openCache();
-  const groups = chunk(spots, BATCH_SIZE);
-  let marineDays = FORECAST_DAYS;
+  const points = forecastPoints(spots);
+  const groups = chunk(points, BATCH_SIZE);
+  let marineDays = MARINE_DAYS;
   const KINDS = ['weather', 'marine', 'extended'];
   const total = groups.length * KINDS.length;
   let done = 0;
@@ -197,7 +253,7 @@ export async function fetchForecasts(spots, { force = false, onProgress } = {}) 
     try {
       return await fetchJson(buildUrl(MARINE_URL, g, marineParams(days)), cache, force);
     } catch (err) {
-      // Si l'horizon de 15 jours est refusé, on retente sur l'horizon maximal historique (8 jours).
+      // Si l'horizon demandé est refusé, on retente sur l'horizon maximal historique (8 jours).
       const refused = err instanceof ApiError && err.status === 400 && /forecast_days|out of allowed range/i.test(err.message);
       if (refused && days !== 8) {
         marineDays = 8;
@@ -207,7 +263,7 @@ export async function fetchForecasts(spots, { force = false, onProgress } = {}) 
     }
   };
   const weatherTask = (g) => () => fetchJson(buildUrl(WEATHER_URL, g, weatherParams()), cache, force);
-  const extendedTask = (g) => () => fetchJson(buildUrl(MARINE_URL, g, extendedParams()), cache, force);
+  const extendedTask = (g, full = false) => () => fetchJson(buildUrl(MARINE_URL, g, extendedParams({ full })), cache, force);
 
   const tasks = [];
   for (const g of groups) tasks.push(weatherTask(g), marineTask(g), extendedTask(g));
@@ -218,9 +274,7 @@ export async function fetchForecasts(spots, { force = false, onProgress } = {}) 
   const errors = [];
   let fetchedAt = Infinity;
   let stale = false;
-  results.forEach((r, k) => {
-    const g = groups[Math.floor(k / KINDS.length)];
-    const kind = KINDS[k % KINDS.length];
+  const store = (g, kind, r) => {
     if (!r.ok) {
       errors.push({ kind, error: r.error });
       return;
@@ -229,14 +283,27 @@ export async function fetchForecasts(spots, { force = false, onProgress } = {}) 
     fetchedAt = Math.min(fetchedAt, time);
     stale = stale || Boolean(s);
     const list = asList(data);
-    g.forEach((spot, i) => {
-      if (list[i]) maps[kind].set(spot.id, list[i]);
+    g.forEach((point, i) => {
+      if (!list[i]) return;
+      for (const spot of point.spots) maps[kind].set(spot.id, list[i]);
     });
-  });
+  };
+  results.forEach((r, k) => store(groups[Math.floor(k / KINDS.length)], KINDS[k % KINDS.length], r));
+
+  // Lots sans modèle principal : le relais est redemandé sur les 15 jours pour garder la houle.
+  const MARINE = KINDS.indexOf('marine');
+  const orphans = groups.filter((g, gi) => !results[gi * KINDS.length + MARINE].ok);
+  if (orphans.length) {
+    const retried = await runPool(orphans.map((g) => extendedTask(g, true)), CONCURRENCY);
+    retried.forEach((r, k) => store(orphans[k], 'extended', r));
+  }
 
   if (!weather.size && !marine.size && !extended.size) {
     const first = errors[0]?.error;
     throw first instanceof ApiError ? first : new ApiError(first?.message || 'Prévisions indisponibles');
   }
-  return { weather, marine, extended, fetchedAt: Number.isFinite(fetchedAt) ? fetchedAt : Date.now(), stale, errors, marineDays };
+  return {
+    weather, marine, extended, points: points.length,
+    fetchedAt: Number.isFinite(fetchedAt) ? fetchedAt : Date.now(), stale, errors, marineDays,
+  };
 }

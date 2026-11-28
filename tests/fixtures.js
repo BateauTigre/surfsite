@@ -2,17 +2,9 @@
 
 const DAY = 86400;
 
-/** Minuit à Paris (en secondes UNIX) pour la date du jour, en hiver (UTC+1) comme en été (UTC+2). */
-export function parisMidnight(now = Date.now()) {
-  const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' });
-  const [y, m, d] = fmt.format(new Date(now)).split('-').map(Number);
-  for (const off of [1, 2]) {
-    const t = Date.UTC(y, m - 1, d, 0, 0, 0) / 1000 - off * 3600;
-    const back = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', hourCycle: 'h23' }).format(new Date(t * 1000));
-    if (Number(back) === 0) return t;
-  }
-  return Date.UTC(y, m - 1, d) / 1000 - 3600;
-}
+import { parisMidnight } from '../js/lib/time.js';
+
+export { parisMidnight };
 
 export function hourlyTimes(days, start = parisMidnight()) {
   return Array.from({ length: days * 24 }, (_, i) => start + i * 3600);

@@ -1,6 +1,6 @@
 // Vérification « grandeur nature » des données.
 //
-// Télécharge les vraies prévisions Open-Meteo des 124 spots avec le code du site
+// Télécharge les vraies prévisions Open-Meteo de tous les spots avec le code du site
 // (js/lib/api.js + js/lib/process.js), puis contrôle ce qui casserait l'affichage :
 // spots sans données, horizon trop court, coordonnées douteuses, top 10 vide.
 //
@@ -9,7 +9,7 @@
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { SPOTS, REGIONS } from '../../js/data/spots.js';
-import { fetchForecasts, FORECAST_DAYS } from '../../js/lib/api.js';
+import { fetchForecasts, loadWeight, MARINE_DAYS, SHARE_KM } from '../../js/lib/api.js';
 import { buildModel } from '../../js/lib/process.js';
 import { distanceKm } from '../../js/lib/geo.js';
 import { fmtScore, fmtSurfRange } from '../../js/ui/format.js';
@@ -38,6 +38,22 @@ async function download() {
     return { error };
   }
 }
+// Altitude de chaque spot (modèle de terrain Copernicus à 90 m, API Elevation d'Open-Meteo).
+// Les spots voisins partagent un point de prévision : l'altitude des réponses météo ne
+// concerne que ce point, d'où une requête dédiée (100 coordonnées par appel).
+async function elevations(spots) {
+  const out = new Map();
+  for (let i = 0; i < spots.length; i += 100) {
+    const part = spots.slice(i, i + 100);
+    const url = `https://api.open-meteo.com/v1/elevation?latitude=${part.map((x) => x.lat).join(',')}&longitude=${part.map((x) => x.lon).join(',')}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { elevation } = await res.json();
+    part.forEach((x, k) => out.set(x.id, elevation?.[k]));
+  }
+  return out;
+}
+
 const t0 = Date.now();
 let run = await download();
 if (run.error || run.fetched.errors.length) {
@@ -62,7 +78,14 @@ for (const e of fetched.errors) {
   if (isNetwork(e.error)) warnings.push(`${msg} (coupure réseau côté GitHub, vérification incomplète)`);
   else problems.push(msg);
 }
-if (fetched.marineDays < FORECAST_DAYS) warnings.push(`Houle limitée à ${fetched.marineDays} jours au lieu de ${FORECAST_DAYS}.`);
+if (fetched.marineDays < MARINE_DAYS) warnings.push(`Modèle marin principal limité à ${fetched.marineDays} jours au lieu de ${MARINE_DAYS}.`);
+
+let heights = null;
+try {
+  heights = await elevations(SPOTS);
+} catch (error) {
+  warnings.push(`Altitude des spots non vérifiée (API Elevation : ${error.message}).`);
+}
 
 // Horizon réel d'une série : dernier pas de temps renseigné, en jours depuis minuit.
 const start = model.times[0];
@@ -84,7 +107,6 @@ const horizons = { houle: [], vent: [], maree: [], eau: [] };
 for (const spot of SPOTS) {
   const s = model.spots.get(spot.id);
   const m = fetched.marine.get(spot.id);
-  const w = fetched.weather.get(spot.id);
   if (!s?.hasMarine) missingMarine.push(spot.id);
   if (!s?.hasWeather) missingWeather.push(spot.id);
   if (!s) continue;
@@ -97,8 +119,9 @@ for (const spot of SPOTS) {
     const d = distanceKm(spot.lat, spot.lon, m.latitude, m.longitude);
     if (d > 20) farCell.push(`${spot.name} (${spot.id}) : maille marine à ${d.toFixed(1)} km`);
   }
-  // Altitude du point (modèle numérique de terrain à 90 m) : un spot doit être au bord de l'eau.
-  if (w && Number.isFinite(w.elevation) && w.elevation > 35) highGround.push(`${spot.name} (${spot.id}) : ${Math.round(w.elevation)} m d'altitude`);
+  // Altitude du spot : un spot doit être au bord de l'eau.
+  const h = heights?.get(spot.id);
+  if (Number.isFinite(h) && h > 35) highGround.push(`${spot.name} (${spot.id}) : ${Math.round(h)} m d'altitude`);
 }
 
 // Données manquantes à cause d'une coupure réseau : signalé, sans faire échouer.
@@ -141,6 +164,7 @@ const dayLines = model.days.map((d) => {
 
 const summary = [
   `${SPOTS.length} spots, ${fetched.weather.size} réponses météo, ${fetched.marine.size} réponses marines, en ${elapsed} s.`,
+  `${fetched.points} points de prévision (spots à moins de ${SHARE_KM} km regroupés) · environ ${Math.round(loadWeight(fetched.points))} appels pondérés par chargement (quota : 600/min).`,
   `${model.days.length} jours affichés · houle connue sur ${model.waveDays} jours · relais GFS-Wave utilisé pour ${relay} spots.`,
   `Horizon médian réel : houle ${H.houle.toFixed(1)} j · vent ${H.vent.toFixed(1)} j · marée ${H.maree.toFixed(1)} j · eau ${H.eau.toFixed(1)} j.`,
 ].join('\n');

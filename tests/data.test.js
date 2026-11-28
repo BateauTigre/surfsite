@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { SPOTS, REGIONS, TYPES, BOTTOMS, HAZARDS } from '../js/data/spots.js';
 
 test('chaque spot est complet et cohérent', () => {
@@ -40,5 +41,23 @@ test('le vent offshore vient de la terre (à ±60° de l\'opposé de l\'orientat
 
 test('toutes les régions ont des spots', () => {
   for (const r of REGIONS) assert.ok(SPOTS.some((s) => s.region === r.id), r.id);
-  assert.ok(SPOTS.length >= 120);
+  assert.ok(SPOTS.length >= 220);
+});
+
+test('deux spots ne portent pas le même nom dans la même commune', () => {
+  const seen = new Set();
+  for (const s of SPOTS) {
+    const key = `${s.name}|${s.town}`;
+    assert.ok(!seen.has(key), `doublon : ${s.name} (${s.town})`);
+    seen.add(key);
+  }
+});
+
+test('la page et le README annoncent le bon nombre de spots', () => {
+  for (const file of ['index.html', 'README.md']) {
+    const text = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+    const counts = [...text.matchAll(/(\d+) spots/g)].map((m) => Number(m[1]));
+    assert.ok(counts.length, `${file} : aucun nombre de spots`);
+    for (const n of counts) assert.equal(n, SPOTS.length, `${file} annonce ${n} spots au lieu de ${SPOTS.length}`);
+  }
 });

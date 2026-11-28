@@ -1,5 +1,5 @@
 # Vérifications à chaque push sur main : tests unitaires, vraies données
-# Open-Meteo pour les 124 spots, et le site dans un vrai Chrome (carte comprise).
+# Open-Meteo pour tous les spots, et le site dans un vrai Chrome (carte comprise).
 # Les résultats s'affichent sur la page du workflow (onglet Actions) ; les captures
 # d'écran sont gardées 7 jours dans l'artefact « captures ». Lancé à la main, il peut
 # aussi les publier sur une branche « captures » pour les regarder directement sur GitHub.

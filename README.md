@@ -1,6 +1,6 @@
 # Surfsite
 
-Conditions de surf en France en temps réel : **124 spots** du Nord à la Corse, une note des vagues
+Conditions de surf en France en temps réel : **222 spots** du Nord à la Corse, une note des vagues
 de 0 à 5 étoiles calculée spot par spot, le top 10 du jour (France entière ou par région), une carte
 interactive, une recherche et **15 jours** de prévisions.
 
@@ -38,9 +38,17 @@ sans clé, qui redistribue les mêmes modèles que ces sites :
 Le modèle MFWAM s'arrête vers 9-10 jours : pour les jours suivants (et pour boucher un éventuel trou),
 la houle vient du modèle NOAA GFS-Wave, moins fin. La fiche spot indique à partir de quand.
 
-Quota gratuit Open-Meteo (par adresse IP) : 600 appels/minute, 5 000/heure, 10 000/jour. Un chargement
-complet fait 15 requêtes (environ 420 appels « pondérés ») ; les réponses sont gardées 45 minutes dans le
-cache du navigateur. Données sous licence CC BY 4.0.
+Quota gratuit Open-Meteo (par adresse IP) : 600 appels/minute, 5 000/heure, 10 000/jour, un appel
+« pesant » lieux × jours/14 × variables/10. Pour rester loin de ces limites :
+
+- les spots distants de moins de 4 km partagent le même point de prévision (ils tombent de toute façon
+  dans la même maille des modèles) ; chaque spot garde ses propres réglages pour le calcul de sa note ;
+- le modèle MFWAM est demandé sur 10 jours, son horizon réel, et le relais GFS-Wave seulement du 8e au
+  15e jour (sur les 15 jours si MFWAM ne répond pas) ;
+- les points sont envoyés par lots de 25 et les réponses gardées 45 minutes dans le cache du navigateur.
+
+Un chargement complet fait ainsi 21 requêtes, soit environ 370 appels pondérés pour les 222 spots
+(169 points de prévision). Données sous licence CC BY 4.0.
 
 ## Comment est calculée la note (0 à 5 étoiles)
 
@@ -61,7 +69,8 @@ La note du jour est la moyenne du meilleur créneau de 3 heures entre le lever e
 
 Tout est dans `js/data/spots.js` (une entrée par spot, commentée). Les caractéristiques viennent de
 guides publics (Wannasurf, Surf-Forecast, Surf-Report, offices de tourisme) et de l'orientation des
-côtes. Les coordonnées sont approximatives à quelques centaines de mètres près. Pour ajouter un spot,
+côtes. Les coordonnées sont approximatives à quelques centaines de mètres près ; la vérification
+automatique signale tout spot qui ne serait pas au bord de l'eau. Pour ajouter un spot,
 copiez une entrée existante et ajustez : `facing` (orientation de la plage), `swell` (houle idéale et
 largeur de la fenêtre), `offshore` (vent idéal), `size` (tailles où ça marche), `level`, `quality`.
 Les tests vérifient la cohérence (`npm test`).
@@ -78,7 +87,9 @@ python3 -m http.server 8000
 Tests (Node 20 ou plus) : `npm test`.
 
 À chaque push sur `main`, GitHub Actions (workflow « Vérifications ») relance ces tests,
-télécharge les vraies prévisions des 124 spots et ouvre le site dans Chrome, carte comprise.
+télécharge les vraies prévisions de tous les spots, contrôle leur altitude, puis ouvre le site dans
+Chrome, carte comprise : chaque spot est aussi placé sur le vrai fond de carte pour vérifier qu'il est
+bien au bord de l'eau.
 Les résultats s'affichent dans l'onglet **Actions**, avec des captures d'écran.
 Le contrôle des données se lance aussi en local (accès Internet requis) : `node tests/live/donnees.mjs`.
 
@@ -88,7 +99,7 @@ Le contrôle des données se lance aussi en local (accès Internet requis) : `no
 index.html            page unique (accueil + fiche spot en routage #/spot/<id>)
 css/styles.css        design system (voir DESIGN.md)
 js/app.js             état, routage, chargement et actualisation
-js/data/spots.js      base des 124 spots
+js/data/spots.js      base des 222 spots
 js/lib/               API Open-Meteo, modèle de données, note, marée, recherche
 js/ui/                accueil, carte, fiche spot, tableau horaire, courbe de marée
 tests/                tests unitaires (données, note, marée, recherche, modèle)

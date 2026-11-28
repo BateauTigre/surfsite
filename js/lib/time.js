@@ -24,6 +24,18 @@ export function todayKey() {
   return localParts(new Date()).key;
 }
 
+const hourFmt = new Intl.DateTimeFormat('fr-FR', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' });
+
+/** Minuit à Paris (secondes UNIX) du jour de `nowMs`, en hiver (UTC+1) comme en été (UTC+2). */
+export function parisMidnight(nowMs = Date.now()) {
+  const { year, month, day } = localParts(new Date(nowMs));
+  for (const off of [1, 2]) {
+    const t = Date.UTC(year, month - 1, day) / 1000 - off * 3600;
+    if (Number(hourFmt.format(new Date(t * 1000))) % 24 === 0) return t;
+  }
+  return Date.UTC(year, month - 1, day) / 1000 - 3600;
+}
+
 const WEEKDAYS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
 const WEEKDAYS_LONG = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
