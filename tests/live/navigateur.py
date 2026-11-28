@@ -70,11 +70,40 @@ async ({ maxMs }) => {
       for (let k = 0; k < DIRS && !hit; k++) {
         const deg = (360 / DIRS) * k;
         const [lng, lat] = offset(s.lat, s.lon, r, deg);
-        if (kind(lng, lat) === want) hit = { r, deg, lat: +lat.toFixed(4), lon: +lng.toFixed(4) };
+        if (kind(lng, lat) === want) hit = { r, deg };
       }
       if (hit) break;
     }
-    out.push({ id: s.id, name: s.name, large: (s.hazards || []).includes('large'), here, dist: hit ? hit.r : null, toward: hit });
+    // Point de côte le plus proche : on avance tous les 20 m dans 60 directions, puis on affine.
+    let shore = null;
+    if (hit) {
+      for (let deg = 0; deg < 360; deg += 6) {
+        let prev = 0;
+        for (let d = 20; d <= hit.r + 60; d += 20) {
+          const [lng, lat] = offset(s.lat, s.lon, d, deg);
+          if (kind(lng, lat) === want) {
+            let lo = prev;
+            let hi = d;
+            for (let it = 0; it < 4; it++) {
+              const mid = (lo + hi) / 2;
+              const [ml, ma] = offset(s.lat, s.lon, mid, deg);
+              if (kind(ml, ma) === want) hi = mid;
+              else lo = mid;
+            }
+            if (!shore || hi < shore.d) {
+              const [sl, sa] = offset(s.lat, s.lon, hi, deg);
+              shore = { d: Math.round(hi), deg, lat: +sa.toFixed(5), lon: +sl.toFixed(5) };
+            }
+            break;
+          }
+          prev = d;
+        }
+      }
+    }
+    out.push({
+      id: s.id, name: s.name, large: (s.hazards || []).includes('large'), here,
+      dist: shore ? shore.d : hit ? hit.r : null, shore,
+    });
   }
   return { total: SPOTS.length, out };
 }
@@ -87,7 +116,8 @@ def judge_position(r):
         return None
     d = r["dist"]
     far = "plus de 2 km" if d is None else f"{d} m"
-    hint = f" (vers {r['toward']['lat']}, {r['toward']['lon']})" if r.get("toward") else ""
+    shore = r.get("shore")
+    hint = f" (côte vers {shore['lat']}, {shore['lon']})" if shore else ""
     if r["here"] == "mer":
         if d is None or d > 1200:
             return ("error" if d is None else "warning", f"{r['name']} ({r['id']}) : en mer, côte à {far}{hint}")
@@ -105,15 +135,21 @@ def annotate(kind, title, message):
 
 def main(base, out, prepare=None, executable=None):
     os.makedirs(out, exist_ok=True)
-    report = {"console": [], "network": [], "failed": [], "checks": {}, "problems": []}
+    report = {"console": [], "probe_console": [], "network": [], "failed": [], "checks": {}, "problems": []}
     tiles = {"ok": 0, "ko": 0}
     hosts = set()
+    phase = {"probe": False}
 
     def shot(page, name, **kw):
         page.screenshot(path=os.path.join(out, f"{name}.png"), **kw)
 
     def on_console(m):
         if m.type not in ("error", "warning"):
+            return
+        # Pendant le contrôle des positions, la carte visite 200 endroits : ses avertissements de
+        # style (propres au fond de carte) sont notés à part.
+        if phase["probe"] and m.type == "warning":
+            report["probe_console"].append(m.text)
             return
         url = (m.location or {}).get("url", "")
         # Coupure réseau entre GitHub et Open-Meteo : pas un défaut du site (le site affiche
@@ -248,7 +284,9 @@ def main(base, out, prepare=None, executable=None):
             wait_home(page)
             wait_map(page)
             t0 = time.time()
+            phase["probe"] = True
             res = page.evaluate(POSITION_PROBE, {"maxMs": 420_000})
+            phase["probe"] = False
             if res.get("error"):
                 check("Position des spots", False, res["error"])
             else:
@@ -316,6 +354,9 @@ def main(base, out, prepare=None, executable=None):
         annotate("warning", "Open-Meteo injoignable par moments (réseau GitHub)", "\n".join(report["network"][:10]))
     if report["failed"]:
         annotate("warning", "Requêtes en échec", "\n".join(report["failed"][:25]))
+    if report["probe_console"]:
+        uniq = sorted(set(report["probe_console"]))
+        annotate("notice", "Fond de carte pendant le contrôle des positions", "\n".join(uniq[:10]))
     if report.get("position_alerts"):
         annotate("warning", "Spots à replacer au bord de l'eau", "\n".join(report["position_alerts"][:60]))
     for prob in report["problems"]:

@@ -550,10 +550,10 @@ export const SPOTS = [
   },
   {
     id: 'la-gamelle', name: 'La Gamelle', town: 'Audierne', region: 'finistere', dept: 'Finistère',
-    lat: 47.9975, lon: -4.5416, facing: 205, swell: [235, 40], offshore: 25, type: 'reef', bottom: 'rochers',
-    level: 4, tide: 'mid', size: [1.0, 1.5, 3.0, 4.5], quality: 4, hazards: ['rochers', 'puissance', 'grosses-vagues'],
-    desc: 'Récif réputé à l\'entrée du port d\'Audierne : une vague lourde qui ne casse que par grosse houle d\'O à SO. Réservé aux experts.',
-    aka: ['Audierne', 'Esquibien', 'Sainte-Évette', 'Cap Sizun'],
+    lat: 47.9975, lon: -4.5416, facing: 170, swell: [240, 40], offshore: 340, type: 'reef', bottom: 'rochers',
+    level: 3, tide: 'mid-high', size: [0.8, 1.2, 2.5, 3.5], quality: 3, exposure: 0.6, hazards: ['rochers', 'peu-profond', 'puissance'],
+    desc: 'Récif dans la ville d\'Audierne, près de la balise de la Petite Gamelle : un spot de repli quand la houle est forte, avec une droite courte et creuse et une gauche plus longue et rapide. Fond de roche peu profond, à éviter à marée basse. Pour surfeurs confirmés.',
+    aka: ['Audierne', 'Sainte-Évette', 'Esquibien', 'Cap Sizun'],
   },
   {
     id: 'gwendrez', name: 'Gwendrez', town: 'Plouhinec', region: 'finistere', dept: 'Finistère',
@@ -977,8 +977,8 @@ export const SPOTS = [
   },
   {
     id: 'le-pin-sec', name: 'Le Pin Sec', town: 'Naujac-sur-Mer', region: 'gironde', dept: 'Gironde',
-    lat: 45.267, lon: -1.1625, ...GIRONDE, level: 2, size: [0.6, 1.0, 2.2, 3.2], quality: 4, hazards: ['courants', 'baines', 'isole'],
-    desc: 'Plage sauvage au bout d\'une longue route forestière, entre Montalivet et Hourtin : souvent l\'un des meilleurs bancs du Médoc, et peu de monde.',
+    lat: 45.267, lon: -1.1625, ...GIRONDE, level: 2, size: [0.6, 1.0, 2.2, 3.2], quality: 3, hazards: ['courants', 'baines', 'isole'],
+    desc: 'Plage sauvage au bout d\'une longue route forestière, entre Montalivet et Hourtin : des bancs de sable souvent bien formés, et peu de monde.',
     aka: ['Naujac', 'Médoc'],
   },
   {
@@ -1573,8 +1573,8 @@ export const SPOTS = [
   {
     id: 'algajola', name: 'Algajola', town: 'Algajola', region: 'corse', dept: 'Haute-Corse',
     lat: 42.609, lon: 8.871, facing: 345, swell: [310, 45], offshore: 165, type: 'beach', bottom: 'sable',
-    level: 3, tide: 'all', size: [0.6, 1.0, 2.5, 3.5], quality: 4, hazards: ['courants', 'puissance'],
-    desc: 'La plage d\'Aregno, plus connue sous le nom d\'Algajola : l\'un des spots les plus réputés de Corse, qui tient bien la houle d\'O à NO.',
+    level: 3, tide: 'all', size: [0.6, 1.0, 2.5, 3.5], quality: 3, hazards: ['courants', 'puissance'],
+    desc: 'La plage d\'Aregno, plus connue sous le nom d\'Algajola : l\'un des spots réputés de la Balagne, qui tient bien la houle d\'O à NO.',
     aka: ['Aregno', 'Balagne', 'Calvi'],
   },
   {
