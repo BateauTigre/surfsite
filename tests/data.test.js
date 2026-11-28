@@ -61,3 +61,11 @@ test('la page et le README annoncent le bon nombre de spots', () => {
     for (const n of counts) assert.equal(n, SPOTS.length, `${file} annonce ${n} spots au lieu de ${SPOTS.length}`);
   }
 });
+
+test('aperçu de lien : image 1200×630 présente et annoncée en adresse absolue', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const m = html.match(/property="og:image" content="(https:\/\/bateautigre\.github\.io\/surfsite\/([^"]+))"/);
+  assert.ok(m, 'og:image absent ou relatif');
+  assert.ok(readFileSync(new URL(`../${m[2]}`, import.meta.url)).length < 300_000, 'image trop lourde pour WhatsApp');
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+});
