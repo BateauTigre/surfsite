@@ -102,10 +102,24 @@ js/app.js             état, routage, chargement et actualisation
 js/data/spots.js      base des 222 spots
 js/lib/               API Open-Meteo, modèle de données, note, marée, recherche
 js/ui/                accueil, carte, fiche spot, tableau horaire, courbe de marée
+mentions-legales.html mentions légales et confidentialité (liées depuis le pied de page)
+vendor/maplibre-gl/   MapLibre GL JS, copié depuis npm par le workflow « Bibliothèques »
 tests/                tests unitaires (données, note, marée, recherche, modèle)
 tests/live/           contrôles avec les vraies données et un vrai navigateur
 .github/workflows/    publication du site et vérifications automatiques
 ```
+
+## Données personnelles
+
+Pas de compte, pas de formulaire, pas de cookie, pas de mesure d'audience. Le navigateur garde
+seulement la région et le niveau choisis (stockage local) et les prévisions pendant 45 minutes
+(cache). La police et MapLibre sont servies par le site ; les seuls services extérieurs sont
+Open-Meteo (prévisions) et OpenFreeMap (fond de carte), annoncés dans `mentions-legales.html`.
+La vérification dans Chrome échoue si un cookie apparaît ou si le site contacte un autre domaine :
+mettre alors la page de confidentialité à jour.
+
+Pour changer de version de MapLibre : onglet Actions, workflow « Bibliothèques », en indiquant la
+version npm voulue (le paquet est vérifié par npm avant d'être copié).
 
 ## Déploiement
 
@@ -124,4 +138,4 @@ Ne modifiez pas `gh-pages` à la main.
 
 Données [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) · Carte [OpenFreeMap](https://openfreemap.org/),
 © OpenMapTiles, © contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright) ·
-[MapLibre GL JS](https://maplibre.org/) · Police DM Sans (SIL Open Font License, `assets/fonts/OFL.txt`).
+[MapLibre GL JS](https://maplibre.org/) (BSD, `vendor/maplibre-gl/LICENSE.txt`) · Police DM Sans (SIL Open Font License, `assets/fonts/OFL.txt`).

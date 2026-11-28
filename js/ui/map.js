@@ -1,12 +1,13 @@
-// Carte interactive : MapLibre GL (chargé à la demande) + fond clair OpenFreeMap « Positron ».
+// Carte interactive : MapLibre GL (servi par le site, chargé à la demande) + fond clair OpenFreeMap « Positron ».
 
 import { esc, fmtSurfRange, fmtInt, fmtScore } from './format.js';
 import { starsSvg, dirArrow } from './icons.js';
 import { compass } from '../lib/geo.js';
 import { starsOf, WIND_LABELS, windClass } from '../lib/rating.js';
 
-const ML_VERSION = '5.23.0';
-const CDNS = [`https://unpkg.com/maplibre-gl@${ML_VERSION}/dist`, `https://cdn.jsdelivr.net/npm/maplibre-gl@${ML_VERSION}/dist`];
+// Copie de MapLibre GL JS 5.23.0 faite par le workflow « Bibliothèques » : aucun CDN ne reçoit
+// l'adresse IP des visiteurs.
+const ML_BASE = 'vendor/maplibre-gl';
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 const FRANCE = [[-5.4, 41.2], [9.7, 51.2]];
 
@@ -37,7 +38,6 @@ function loadCss(href) {
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = href;
-  link.crossOrigin = 'anonymous';
   link.dataset.ml = href;
   document.head.appendChild(link);
 }
@@ -47,7 +47,6 @@ function loadScript(src) {
     const s = document.createElement('script');
     s.src = src;
     s.async = true;
-    s.crossOrigin = 'anonymous';
     s.onload = () => resolve();
     s.onerror = () => {
       s.remove();
@@ -59,17 +58,10 @@ function loadScript(src) {
 
 async function loadMapLibre() {
   if (window.maplibregl) return window.maplibregl;
-  let lastErr;
-  for (const base of CDNS) {
-    try {
-      loadCss(`${base}/maplibre-gl.css`);
-      await loadScript(`${base}/maplibre-gl.js`);
-      if (window.maplibregl) return window.maplibregl;
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-  throw lastErr || new Error('MapLibre indisponible');
+  loadCss(`${ML_BASE}/maplibre-gl.css`);
+  await loadScript(`${ML_BASE}/maplibre-gl.js`);
+  if (!window.maplibregl) throw new Error('MapLibre indisponible');
+  return window.maplibregl;
 }
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

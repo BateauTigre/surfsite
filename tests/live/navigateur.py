@@ -21,7 +21,7 @@ ON_CI = bool(os.environ.get("GITHUB_ACTIONS"))
 ZOOM_SPOTS = ["la-nord", "la-torche", "cote-des-basques", "etretat"]
 SPOT_COUNT = "import(new URL('js/data/spots.js', location.href).href).then((m) => m.SPOTS.length)"
 # Services extérieurs annoncés dans mentions-legales.html : tout autre domaine contacté doit y être ajouté.
-EXPECTED_HOSTS = ("open-meteo.com", "openfreemap.org", "unpkg.com", "jsdelivr.net")
+EXPECTED_HOSTS = ("open-meteo.com", "openfreemap.org")
 
 # Position de chaque spot sur le vrai fond de carte (OpenFreeMap, polygones de mer d'OpenStreetMap) :
 # zoom 13 sur le spot, puis recherche de la mer (ou de la terre, pour un spot en mer) sur des cercles
