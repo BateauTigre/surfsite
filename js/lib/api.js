@@ -290,9 +290,12 @@ export async function fetchForecasts(spots, { force = false, onProgress } = {}) 
   };
   results.forEach((r, k) => store(groups[Math.floor(k / KINDS.length)], KINDS[k % KINDS.length], r));
 
-  // Lots sans modèle principal : le relais est redemandé sur les 15 jours pour garder la houle.
+  // Lots dont le modèle principal a été refusé (erreur HTTP, hors quota) : le relais est redemandé
+  // sur les 15 jours pour garder la houle. Pas après une coupure réseau ou un quota atteint : le
+  // relais passe par le même serveur, on attendrait pour rien.
   const MARINE = KINDS.indexOf('marine');
-  const orphans = groups.filter((g, gi) => !results[gi * KINDS.length + MARINE].ok);
+  const refused = (r) => !r.ok && r.error instanceof ApiError && r.error.status && r.error.status !== 429;
+  const orphans = groups.filter((g, gi) => refused(results[gi * KINDS.length + MARINE]));
   if (orphans.length) {
     const retried = await runPool(orphans.map((g) => extendedTask(g, true)), CONCURRENCY);
     retried.forEach((r, k) => store(orphans[k], 'extended', r));

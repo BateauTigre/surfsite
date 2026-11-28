@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SPOTS } from '../js/data/spots.js';
-import { forecastPoints, loadWeight, extendedParams, SHARE_KM, FORECAST_DAYS, RELAY_FROM_DAY } from '../js/lib/api.js';
+import { forecastPoints, loadWeight, extendedParams, fetchForecasts, SHARE_KM, FORECAST_DAYS, RELAY_FROM_DAY, EXT_MODEL } from '../js/lib/api.js';
 import { distanceKm } from '../js/lib/geo.js';
 import { buildModel } from '../js/lib/process.js';
-import { marineResponse } from './fixtures.js';
+import { marineResponse, weatherResponse } from './fixtures.js';
 
 test('points de prévision partagés : chaque spot une fois, à moins de SHARE_KM', () => {
   const points = forecastPoints(SPOTS);
@@ -48,4 +48,52 @@ test('sans météo ni modèle principal, l\'axe de temps commence quand même au
   const t = model.spots.get('la-torche');
   assert.equal(t.daily[2].available, false);
   assert.ok(t.daily[RELAY_FROM_DAY + 1].available, 'le relais remplit la fin de l\'horizon');
+});
+
+// Faux serveur Open-Meteo : `marine` décide de la réponse du modèle principal.
+async function withFakeApi(marine, fn) {
+  const calls = [];
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = new URL(url);
+    calls.push(u);
+    const n = u.searchParams.get('latitude').split(',').length;
+    const isMarine = u.host.startsWith('marine-api');
+    const isRelay = u.searchParams.get('models') === EXT_MODEL;
+    if (isMarine && !isRelay) {
+      const r = marine();
+      if (r) return r;
+    }
+    const one = isMarine ? marineResponse({ days: 15 }) : weatherResponse();
+    return new Response(JSON.stringify(Array(n).fill(one)), { status: 200 });
+  };
+  try {
+    return await fn(calls);
+  } finally {
+    globalThis.fetch = orig;
+  }
+}
+
+const fullRelay = (calls) => calls.filter((u) => u.searchParams.get('models') === EXT_MODEL && u.searchParams.has('forecast_days'));
+
+test('modèle principal refusé (erreur HTTP) : le relais est redemandé sur 15 jours', async () => {
+  const spots = SPOTS.slice(0, 30);
+  await withFakeApi(() => new Response(JSON.stringify({ error: true, reason: 'panne' }), { status: 500 }), async (calls) => {
+    const fetched = await fetchForecasts(spots, { force: true });
+    assert.equal(fetched.marine.size, 0);
+    assert.equal(fetched.extended.size, spots.length);
+    assert.ok(fullRelay(calls).length > 0);
+  });
+});
+
+test('coupure réseau ou quota : pas de relance inutile du relais', async () => {
+  const spots = SPOTS.slice(0, 30);
+  await withFakeApi(() => { throw new TypeError('fetch failed'); }, async (calls) => {
+    await fetchForecasts(spots, { force: true });
+    assert.equal(fullRelay(calls).length, 0);
+  });
+  await withFakeApi(() => new Response(JSON.stringify({ error: true, reason: 'Minutely API request limit exceeded' }), { status: 429 }), async (calls) => {
+    await fetchForecasts(spots, { force: true });
+    assert.equal(fullRelay(calls).length, 0);
+  });
 });

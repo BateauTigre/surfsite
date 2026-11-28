@@ -311,7 +311,7 @@ function friendlyError(err) {
   const msg = String(err?.message || err || '');
   if (err?.status === 429 || /limit exceeded/i.test(msg)) return 'Trop de requêtes vers le service météo. Réessayez dans une minute.';
   if (!navigator.onLine) return 'Vous semblez hors ligne.';
-  if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) return 'Le service de prévision ne répond pas. Vérifiez votre connexion et réessayez.';
+  if (err?.name === 'AbortError' || /Failed to fetch|NetworkError|Load failed|abort/i.test(msg)) return 'Le service de prévision ne répond pas. Vérifiez votre connexion et réessayez.';
   return msg || 'Erreur inconnue.';
 }
 
