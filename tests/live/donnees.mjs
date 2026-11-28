@@ -27,10 +27,11 @@ function annotate(kind, title, message) {
 const problems = []; // bloquants
 const warnings = []; // à surveiller
 
-// Une coupure réseau entre GitHub et Open-Meteo n'est pas un défaut du site : on retente,
-// puis on signale la vérification comme incomplète sans la faire échouer. Une erreur HTTP
+// Une coupure réseau entre GitHub et Open-Meteo, ou le quota de l'adresse IP du serveur GitHub
+// (HTTP 429, adresse partagée avec d'autres projets), n'est pas un défaut du site : on retente,
+// puis on signale la vérification comme incomplète sans la faire échouer. Une autre erreur HTTP
 // (paramètre refusé, modèle inconnu…) reste, elle, un vrai problème.
-const isNetwork = (err) => !err?.status;
+const isNetwork = (err) => !err?.status || err.status === 429;
 async function download() {
   try {
     return { fetched: await fetchForecasts(SPOTS, { force: true }) };
@@ -63,7 +64,7 @@ if (run.error || run.fetched.errors.length) {
 const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
 if (run.error) {
   if (isNetwork(run.error)) {
-    annotate('warning', 'Vérification incomplète', `Open-Meteo injoignable depuis GitHub Actions (${run.error.message}).`);
+    annotate('warning', 'Vérification incomplète', `Open-Meteo injoignable ou quota atteint depuis GitHub Actions (${run.error.message}).`);
     process.exit(0);
   }
   annotate('error', 'Problème', `Open-Meteo refuse les requêtes du site : ${run.error.message}`);
@@ -75,7 +76,7 @@ const unreachable = fetched.errors.length > 0 && fetched.errors.every((e) => isN
 
 for (const e of fetched.errors) {
   const msg = `Lot ${e.kind} en erreur : ${e.error?.message || e.error}`;
-  if (isNetwork(e.error)) warnings.push(`${msg} (coupure réseau côté GitHub, vérification incomplète)`);
+  if (isNetwork(e.error)) warnings.push(`${msg} (coupure réseau ou quota côté GitHub, vérification incomplète)`);
   else problems.push(msg);
 }
 if (fetched.marineDays < MARINE_DAYS) warnings.push(`Modèle marin principal limité à ${fetched.marineDays} jours au lieu de ${MARINE_DAYS}.`);

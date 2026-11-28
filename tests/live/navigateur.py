@@ -152,9 +152,11 @@ def main(base, out, prepare=None, executable=None):
             report["probe_console"].append(m.text)
             return
         url = (m.location or {}).get("url", "")
-        # Coupure réseau entre GitHub et Open-Meteo : pas un défaut du site (le site affiche
-        # alors un bandeau et les données disponibles). Une erreur HTTP reste comptée.
-        if m.text.startswith("Failed to load resource: net::") and "open-meteo.com" in url:
+        # Coupure réseau entre GitHub et Open-Meteo, ou quota de l'adresse IP du serveur GitHub
+        # atteint (HTTP 429, adresse partagée avec d'autres projets) : pas un défaut du site, qui
+        # affiche alors un bandeau et les données disponibles. Les autres erreurs HTTP comptent.
+        transient = m.text.startswith("Failed to load resource: net::") or "status of 429" in m.text
+        if transient and "open-meteo.com" in url:
             report["network"].append(f"{m.text} ({url[:90]})")
             return
         report["console"].append(f"{m.type}: {m.text}")
@@ -351,7 +353,7 @@ def main(base, out, prepare=None, executable=None):
     if report["console"]:
         annotate("warning", "Console", "\n".join(report["console"][:25]))
     if report["network"]:
-        annotate("warning", "Open-Meteo injoignable par moments (réseau GitHub)", "\n".join(report["network"][:10]))
+        annotate("warning", "Open-Meteo injoignable ou quota atteint par moments (depuis GitHub)", "\n".join(report["network"][:10]))
     if report["failed"]:
         annotate("warning", "Requêtes en échec", "\n".join(report["failed"][:25]))
     if report["probe_console"]:
