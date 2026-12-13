@@ -114,7 +114,7 @@ tests/live/           contrôles avec les vraies données et un vrai navigateur
 Affiché à côté de chaque pleine mer pour la Manche et l'Atlantique (pas en Méditerranée ni en Corse).
 Il est calculé comme celui du SHOM, à partir de la marée prévue par le modèle à Brest : amplitude de la
 marée / 3,05 m × 100, lissée sur trois pleines mers pour retirer l'écart matin/soir, avec un réglage de
-+4,7 % sur l'annuaire du SHOM (le modèle sous-estime un peu la marée). Écart constaté : ±1 point. La
++4,7 % sur l'annuaire du SHOM (le modèle sous-estime un peu la marée). Écart constaté : 1 point, 2 au plus. La
 vérification des données liste chaque jour les coefficients calculés pour les comparer à l'annuaire.
 
 ## Données personnelles

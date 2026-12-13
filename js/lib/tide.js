@@ -76,7 +76,7 @@ export function tideTrend(values, i) {
 // pour toute la côte de la Manche et de l'Atlantique.
 export const TIDE_UNIT = 3.05;
 // Le modèle sous-estime un peu la marée à Brest (maille de 8 km) : réglage sur l'annuaire du SHOM,
-// 18 pleines mers du 13 au 22 décembre 2026 (écart ensuite de ±1 point).
+// 18 pleines mers du 13 au 22 décembre 2026 (écart ensuite : 1 point, 2 au plus).
 export const TIDE_CALIBRATION = 1.047;
 
 /** Coefficients des pleines mers d'une série de hauteurs à Brest : [{ t, coef }]. */
