@@ -1756,6 +1756,16 @@ svg {
   letter-spacing: 0.04em;
 }
 
+.tide-coef {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-2, #f1eee9);
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
 .tide-chart {
   position: relative;
 }

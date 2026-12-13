@@ -76,7 +76,8 @@ function tideTile(s, model, i) {
   const t = model.times[i];
   const next = s.extremes.find((e) => e.t > t);
   const word = trend > 0 ? 'Montante' : trend < 0 ? 'Descendante' : 'Étale';
-  const detail = next ? `${next.type === 'high' ? 'Pleine mer' : 'Basse mer'} à ${formatClock(next.t)}` : `${fmt(val)} m`;
+  const coef = next?.coef ? ` · coef. ${next.coef}` : '';
+  const detail = next ? `${next.type === 'high' ? 'Pleine mer' : 'Basse mer'} à ${formatClock(next.t)}${coef}` : `${fmt(val)} m`;
   return { value: word, detail };
 }
 
@@ -179,8 +180,8 @@ function tideCard(s, model, dayIndex) {
       body = `<p class="muted">Prévision de marée disponible ${dayEnd ? `jusqu'au ${esc(dayEnd.long.toLowerCase())}` : 'sur les premiers jours seulement'}.</p>`;
     } else {
       body = `<ul class="tide-times">${exts
-        .map((e) => `<li><b>${e.type === 'high' ? 'PM' : 'BM'}</b><strong>${formatClock(e.t)}</strong><span class="muted">${fmt(e.v)} m</span></li>`)
-        .join('')}</ul><div class="tide-chart" data-tide-chart></div><p class="fc-note" style="padding:8px 0 0">Hauteurs par rapport au niveau moyen de la mer. Prévision indicative du modèle (environ 8 km de maille) : ne pas utiliser pour la navigation.</p>`;
+        .map((e) => `<li><b>${e.type === 'high' ? 'PM' : 'BM'}</b><strong>${formatClock(e.t)}</strong><span class="muted">${fmt(e.v)} m</span>${e.coef ? `<span class="tide-coef" title="Coefficient de marée">coef. ${e.coef}</span>` : ''}</li>`)
+        .join('')}</ul><div class="tide-chart" data-tide-chart></div><p class="fc-note" style="padding:8px 0 0">Hauteurs par rapport au niveau moyen de la mer. Prévision indicative du modèle (environ 8 km de maille) : ne pas utiliser pour la navigation.${exts.some((e) => e.coef) ? ' Coefficient calculé comme le SHOM à partir de la marée prévue à Brest (de 20 à 120, grandes marées à partir de 100).' : ''}</p>`;
     }
   }
   return `<section class="card" aria-labelledby="tide-title"><div class="card-head"><h2 id="tide-title">Marée</h2><span class="panel-sub">${esc(d.long)}</span></div><div class="card-body">${body}</div></section>`;

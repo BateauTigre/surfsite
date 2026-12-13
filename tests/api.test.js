@@ -97,3 +97,32 @@ test('coupure réseau ou quota : pas de relance inutile du relais', async () => 
     assert.equal(fullRelay(calls).length, 0);
   });
 });
+
+test('coefficient de marée : amplitude à Brest / 3,05 m × 100', async () => {
+  const { tideCoefficients, coefficientAt } = await import('../js/lib/tide.js');
+  const t0 = 1_800_000_000;
+  const times = Array.from({ length: 72 }, (_, i) => t0 + i * 3600);
+  // Marée semi-diurne de 2,44 m d'amplitude (coef 80) puis rien d'autre.
+  const vals = times.map((t) => 2.44 * Math.cos((2 * Math.PI * (t - t0)) / (12.42 * 3600)));
+  const coefs = tideCoefficients(times, vals);
+  assert.ok(coefs.length >= 4);
+  for (const c of coefs) assert.ok(Math.abs(c.coef - 80) <= 1, `coef ${c.coef}`);
+  assert.equal(coefficientAt(coefs, coefs[1].t + 3 * 3600), coefs[1].coef);
+  assert.equal(coefficientAt(coefs, t0 - 30 * 3600), null);
+});
+
+test('coefficient affiché pour l\'Atlantique, pas pour la Méditerranée', () => {
+  const ids = ['la-torche', 'canet'];
+  const spots = SPOTS.filter((s) => ids.includes(s.id));
+  const ref = marineResponse({ days: 10 });
+  const fetched = {
+    weather: new Map(spots.map((s) => [s.id, weatherResponse()])),
+    marine: new Map(spots.map((s) => [s.id, marineResponse({ days: 10 })])),
+    extended: new Map(), tideRef: ref, fetchedAt: Date.now(), stale: false, errors: [], marineDays: 10,
+  };
+  const m = buildModel(spots, fetched);
+  assert.ok(m.tideCoefs.length > 0);
+  const torche = m.spots.get('la-torche').extremes.filter((e) => e.type === 'high');
+  assert.ok(torche.length && torche.every((e) => Number.isInteger(e.coef)));
+  assert.ok(m.spots.get('canet').extremes.every((e) => e.coef === undefined));
+});

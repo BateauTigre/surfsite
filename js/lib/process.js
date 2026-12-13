@@ -3,7 +3,7 @@
 
 import { localParts, dayLabels, parisMidnight } from './time.js';
 import { rateHour, halfStarsOf, requiredLevel } from './rating.js';
-import { findExtremes, tideStages } from './tide.js';
+import { findExtremes, tideStages, tideCoefficients, coefficientAt } from './tide.js';
 import { FORECAST_DAYS } from './api.js';
 
 const num = (v) => (v == null || Number.isNaN(v) ? null : v);
@@ -79,9 +79,17 @@ export function buildModel(spots, fetched, nowMs = Date.now()) {
   const now = nowIndex(times, nowMs / 1000);
   const ctx = { times, hours, days, now };
   const bySpot = new Map();
+  // Coefficients de marée (Brest) : seulement pour la Manche et l'Atlantique, comme le SHOM.
+  const ref = fetched.tideRef?.hourly;
+  const tideCoefs = ref?.time && ref.sea_level_height_msl ? tideCoefficients(Array.from(ref.time), Array.from(ref.sea_level_height_msl)) : [];
+
   for (const spot of spots) {
     const id = spot.id;
     bySpot.set(id, buildSpot(spot, fetched.weather.get(id), fetched.marine.get(id), fetched.extended?.get(id), ctx));
+    const built = bySpot.get(id);
+    if (built.tideUseful && !NO_COEF_REGIONS.has(spot.region)) {
+      for (const e of built.extremes) if (e.type === 'high') e.coef = coefficientAt(tideCoefs, e.t);
+    }
   }
 
   // Nombre de jours où la houle est connue pour la majorité des spots.
@@ -102,9 +110,12 @@ export function buildModel(spots, fetched, nowMs = Date.now()) {
     stale: fetched.stale,
     marineDays: fetched.marineDays,
     waveDays,
+    tideCoefs,
     errors: fetched.errors,
   };
 }
+
+const NO_COEF_REGIONS = new Set(['mediterranee', 'corse']);
 
 function buildSpot(spot, w, m, x, ctx) {
   const { times, days } = ctx;

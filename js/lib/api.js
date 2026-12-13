@@ -16,6 +16,8 @@ export const MARINE_DAYS = 10;
 export const RELAY_FROM_DAY = 7;
 // Spots plus proches que ça : même point de prévision (les mailles des modèles font 1 à 25 km).
 export const SHARE_KM = 4;
+// Port de référence des coefficients de marée (SHOM) : Brest, point en mer à l'entrée du goulet.
+export const TIDE_REF = { lat: 48.345, lon: -4.585 };
 
 export const MARINE_HOURLY = [
   'wave_height', 'wave_direction', 'wave_period',
@@ -235,8 +237,8 @@ const asList = (data) => (Array.isArray(data) ? data : [data]);
 
 /**
  * Télécharge les prévisions de tous les spots.
- * Renvoie { weather, marine, extended : Map(id du spot → réponse), points, fetchedAt, stale,
- * errors, marineDays }. Les spots d'un même point de prévision partagent la même réponse.
+ * Renvoie { weather, marine, extended : Map(id du spot → réponse), tideRef (hauteurs à Brest),
+ * points, fetchedAt, stale, errors, marineDays }. Les spots d'un même point de prévision partagent la même réponse.
  */
 export async function fetchForecasts(spots, { force = false, onProgress } = {}) {
   const cache = await openCache();
@@ -264,6 +266,12 @@ export async function fetchForecasts(spots, { force = false, onProgress } = {}) 
   };
   const weatherTask = (g) => () => fetchJson(buildUrl(WEATHER_URL, g, weatherParams()), cache, force);
   const extendedTask = (g, full = false) => () => fetchJson(buildUrl(MARINE_URL, g, extendedParams({ full })), cache, force);
+
+  // Hauteur d'eau à Brest pour les coefficients de marée (1 lieu, 1 variable : poids négligeable).
+  const tideRefPromise = fetchJson(
+    buildUrl(MARINE_URL, [TIDE_REF], { hourly: 'sea_level_height_msl', timezone: TZ, timeformat: 'unixtime', forecast_days: MARINE_DAYS, cell_selection: 'sea' }),
+    cache, force,
+  ).then((r) => asList(r.data)[0] ?? null).catch(() => null);
 
   const tasks = [];
   for (const g of groups) tasks.push(weatherTask(g), marineTask(g), extendedTask(g));
@@ -305,8 +313,9 @@ export async function fetchForecasts(spots, { force = false, onProgress } = {}) 
     const first = errors[0]?.error;
     throw first instanceof ApiError ? first : new ApiError(first?.message || 'Prévisions indisponibles');
   }
+  const tideRef = await tideRefPromise;
   return {
-    weather, marine, extended, points: points.length,
+    weather, marine, extended, tideRef, points: points.length,
     fetchedAt: Number.isFinite(fetchedAt) ? fetchedAt : Date.now(), stale, errors, marineDays,
   };
 }

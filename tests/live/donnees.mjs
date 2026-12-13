@@ -171,6 +171,18 @@ const summary = [
 ].join('\n');
 
 annotate('notice', 'Données Open-Meteo', summary);
+
+// Coefficients de marée calculés à Brest, à comparer à l'annuaire du SHOM (maree.info, etc.).
+const coefs = model.tideCoefs ?? [];
+if (!coefs.length) warnings.push('Coefficients de marée indisponibles (hauteur d\'eau à Brest absente).');
+else {
+  const byDay = new Map();
+  for (const c of coefs) {
+    const key = new Date(c.t * 1000).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit' });
+    byDay.set(key, [...(byDay.get(key) ?? []), c.coef]);
+  }
+  annotate('notice', 'Coefficients de marée (Brest)', [...byDay].map(([d, l]) => `${d} : ${l.join(' / ')}`).join('\n'));
+}
 annotate('notice', 'Top 10 du jour', topLines.join('\n'));
 annotate('notice', 'Meilleur spot par région', regionLines.join('\n'));
 annotate('notice', 'Meilleure note par jour', dayLines.join('\n'));

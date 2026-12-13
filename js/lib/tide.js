@@ -69,3 +69,31 @@ export function tideTrend(values, i) {
   if (Math.abs(d) < 0.03) return 0;
   return d > 0 ? 1 : -1;
 }
+
+// ───────── Coefficient de marée ─────────
+// Comme le SHOM : coefficient = amplitude (demi-marnage) de la marée à Brest / U × 100, avec U, l'unité
+// de hauteur, l'amplitude moyenne des vives-eaux d'équinoxe à Brest (3,05 m). Il vaut 20 à 120 et sert
+// pour toute la côte de la Manche et de l'Atlantique.
+export const TIDE_UNIT = 3.05;
+
+/** Coefficients des pleines mers d'une série de hauteurs à Brest : [{ t, coef }]. */
+export function tideCoefficients(times, values) {
+  const ex = findExtremes(times, values);
+  const out = [];
+  for (let k = 0; k < ex.length; k++) {
+    if (ex[k].type !== 'high') continue;
+    const lows = [ex[k - 1], ex[k + 1]].filter((e) => e && e.type === 'low');
+    if (!lows.length) continue;
+    const base = lows.reduce((a, e) => a + e.v, 0) / lows.length;
+    const amp = (ex[k].v - base) / 2;
+    out.push({ t: ex[k].t, coef: Math.round(Math.min(120, Math.max(20, (amp / TIDE_UNIT) * 100))) });
+  }
+  return out;
+}
+
+/** Coefficient de la pleine mer de Brest la plus proche de l'instant t (à moins de 7 h), sinon null. */
+export function coefficientAt(coefs, t, maxGap = 7 * 3600) {
+  let best = null;
+  for (const c of coefs) if (Math.abs(c.t - t) <= maxGap && (!best || Math.abs(c.t - t) < Math.abs(best.t - t))) best = c;
+  return best ? best.coef : null;
+}
