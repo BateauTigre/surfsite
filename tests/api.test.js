@@ -99,14 +99,19 @@ test('coupure réseau ou quota : pas de relance inutile du relais', async () => 
 });
 
 test('coefficient de marée : amplitude à Brest / 3,05 m × 100', async () => {
-  const { tideCoefficients, coefficientAt } = await import('../js/lib/tide.js');
+  const { tideCoefficients, coefficientAt, TIDE_UNIT, TIDE_CALIBRATION } = await import('../js/lib/tide.js');
   const t0 = 1_800_000_000;
   const times = Array.from({ length: 72 }, (_, i) => t0 + i * 3600);
   // Marée semi-diurne de 2,44 m d'amplitude (coef 80) puis rien d'autre.
   const vals = times.map((t) => 2.44 * Math.cos((2 * Math.PI * (t - t0)) / (12.42 * 3600)));
   const coefs = tideCoefficients(times, vals);
   assert.ok(coefs.length >= 4);
-  for (const c of coefs) assert.ok(Math.abs(c.coef - 80) <= 1, `coef ${c.coef}`);
+  const expected = Math.round((2.44 * TIDE_CALIBRATION / TIDE_UNIT) * 100);
+  for (const c of coefs) assert.ok(Math.abs(c.coef - expected) <= 1, `coef ${c.coef}`);
+  // Inégalité diurne (±0,15 m d'un jour sur l'autre) : lissée, le coefficient reste stable.
+  const uneven = times.map((t) => 2.44 * Math.cos((2 * Math.PI * (t - t0)) / (12.42 * 3600)) + 0.15 * Math.cos((2 * Math.PI * (t - t0)) / (24.84 * 3600)));
+  const inner = tideCoefficients(times, uneven).slice(1, -1);
+  for (const c of inner) assert.ok(Math.abs(c.coef - expected) <= 2, `coef lissé ${c.coef}`);
   assert.equal(coefficientAt(coefs, coefs[1].t + 3 * 3600), coefs[1].coef);
   assert.equal(coefficientAt(coefs, t0 - 30 * 3600), null);
 });

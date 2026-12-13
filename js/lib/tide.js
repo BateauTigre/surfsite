@@ -75,20 +75,30 @@ export function tideTrend(values, i) {
 // de hauteur, l'amplitude moyenne des vives-eaux d'équinoxe à Brest (3,05 m). Il vaut 20 à 120 et sert
 // pour toute la côte de la Manche et de l'Atlantique.
 export const TIDE_UNIT = 3.05;
+// Le modèle sous-estime un peu la marée à Brest (maille de 8 km) : réglage sur l'annuaire du SHOM,
+// 18 pleines mers du 13 au 22 décembre 2026 (écart ensuite de ±1 point).
+export const TIDE_CALIBRATION = 1.047;
 
 /** Coefficients des pleines mers d'une série de hauteurs à Brest : [{ t, coef }]. */
 export function tideCoefficients(times, values) {
   const ex = findExtremes(times, values);
-  const out = [];
+  const highs = [];
   for (let k = 0; k < ex.length; k++) {
     if (ex[k].type !== 'high') continue;
     const lows = [ex[k - 1], ex[k + 1]].filter((e) => e && e.type === 'low');
     if (!lows.length) continue;
     const base = lows.reduce((a, e) => a + e.v, 0) / lows.length;
-    const amp = (ex[k].v - base) / 2;
-    out.push({ t: ex[k].t, coef: Math.round(Math.min(120, Math.max(20, (amp / TIDE_UNIT) * 100))) });
+    highs.push({ t: ex[k].t, amp: (ex[k].v - base) / 2 });
   }
-  return out;
+  // Le coefficient ne garde que la marée semi-diurne : la petite différence qui alterne entre la
+  // marée du matin et celle du soir (inégalité diurne) est lissée sur trois pleines mers.
+  return highs.map((h, k) => {
+    const prev = highs[k - 1];
+    const next = highs[k + 1];
+    const amp = prev && next ? (prev.amp + 2 * h.amp + next.amp) / 4 : h.amp;
+    const coef = Math.round(((amp * TIDE_CALIBRATION) / TIDE_UNIT) * 100);
+    return { t: h.t, coef: Math.min(120, Math.max(20, coef)) };
+  });
 }
 
 /** Coefficient de la pleine mer de Brest la plus proche de l'instant t (à moins de 7 h), sinon null. */
